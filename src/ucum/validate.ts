@@ -12,7 +12,7 @@
 
 import { parseUcum } from "./parse.js";
 import { reduce } from "./reduce.js";
-import type { Reduction, UcumValidation } from "./types.js";
+import { type Reduction, type UcumValidation } from "./types.js";
 
 /** Round a scalar to 12 significant figures so float noise never splits two equal units. */
 function roundFactor(x: number): string {

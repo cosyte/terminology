@@ -19,7 +19,7 @@
  * @packageDocumentation
  */
 
-import type { Coding } from "../common/coding.js";
+import { type Coding } from "../common/coding.js";
 
 // ── GEM (CMS General Equivalence Mappings) ───────────────────────────────────────────────────────
 

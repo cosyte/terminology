@@ -20,20 +20,20 @@
  */
 
 import { coding, type Coding } from "../common/coding.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { isLoadedGroup } from "./load.js";
-import type {
-  ConceptMap,
-  ConceptMapElement,
-  ConceptMapGroup,
-  MapProvenance,
-  R4Equivalence,
-  Relationship,
-  TranslateMatch,
-  TranslateNotRelated,
-  TranslateResult,
-  TranslateUnmapped,
-  UnmappedMode,
+import {
+  type ConceptMap,
+  type ConceptMapElement,
+  type ConceptMapGroup,
+  type MapProvenance,
+  type R4Equivalence,
+  type Relationship,
+  type TranslateMatch,
+  type TranslateNotRelated,
+  type TranslateResult,
+  type TranslateUnmapped,
+  type UnmappedMode,
 } from "./types.js";
 
 /**

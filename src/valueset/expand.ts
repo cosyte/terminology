@@ -33,16 +33,16 @@
  * @packageDocumentation
  */
 
-import type { CodeSystem } from "../codesystem/types.js";
+import { type CodeSystem } from "../codesystem/types.js";
 import { coding, type Coding } from "../common/coding.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { buildSubsumption, matchesAllFilters, unsupportedOps } from "./filters.js";
-import type {
-  ConceptSetComponent,
-  ExpandResult,
-  ExpansionContext,
-  ExpansionDiagnostic,
-  ValueSet,
+import {
+  type ConceptSetComponent,
+  type ExpandResult,
+  type ExpansionContext,
+  type ExpansionDiagnostic,
+  type ValueSet,
 } from "./types.js";
 
 /** The stable identity of a coding for set operations: `system` + `code` (version is a refinement). */

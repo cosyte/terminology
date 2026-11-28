@@ -20,7 +20,7 @@
  * @packageDocumentation
  */
 
-import type { TermType } from "./types.js";
+import { type TermType } from "./types.js";
 
 /**
  * The drug-graph term types (`RXNCONSO.TTY`), each mapped to its **verbatim Appendix 5 name** (`ET`

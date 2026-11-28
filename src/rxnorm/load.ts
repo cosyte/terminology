@@ -41,14 +41,14 @@
 
 import { parseRrfLine } from "../codesystem/rrf.js";
 import { frozenMap } from "../common/frozen-map.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { asTermType, isSynonymTermType } from "./tty.js";
-import type {
-  NdcStatus,
-  RxNormConcept,
-  RxNormEdge,
-  RxNormGraph,
-  RxNormLoadWarning,
+import {
+  type NdcStatus,
+  type RxNormConcept,
+  type RxNormEdge,
+  type RxNormGraph,
+  type RxNormLoadWarning,
 } from "./types.js";
 
 /** The normalized-content source-abbreviation whose atoms define RxNorm's own concepts. */

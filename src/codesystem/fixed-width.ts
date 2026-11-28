@@ -19,16 +19,16 @@
  */
 
 import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
-import type {
-  Concept,
-  ConceptActivity,
-  FieldSlice,
-  FixedWidthFieldMap,
-  FixedWidthSource,
-  LoadWarning,
-  Property,
+import {
+  type Concept,
+  type ConceptActivity,
+  type FieldSlice,
+  type FixedWidthFieldMap,
+  type FixedWidthSource,
+  type LoadWarning,
+  type Property,
 } from "./types.js";
 
 /**

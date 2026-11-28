@@ -30,17 +30,17 @@
 import { coding } from "../common/coding.js";
 import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
 import { frozenMap } from "../common/frozen-map.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { ICD10CM_SYSTEM, MAP_CATEGORIES, SNOMEDCT_SYSTEM } from "./categories.js";
-import type {
-  ComplexMap,
-  ComplexMapApplyResult,
-  ComplexMapEntry,
-  ComplexMapGroupResult,
-  ComplexMapLoadWarning,
-  ComplexMapMatched,
-  CrosswalkUnmapped,
-  PatientContext,
+import {
+  type ComplexMap,
+  type ComplexMapApplyResult,
+  type ComplexMapEntry,
+  type ComplexMapGroupResult,
+  type ComplexMapLoadWarning,
+  type ComplexMapMatched,
+  type CrosswalkUnmapped,
+  type PatientContext,
 } from "./types.js";
 
 /** SNOMED concept id for the "Female (finding)" clinical-finding used in gender `IFA` rules. */

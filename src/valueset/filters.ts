@@ -18,8 +18,8 @@
  */
 
 import { isLoadedConcepts } from "../codesystem/load.js";
-import type { CodeSystem, Concept } from "../codesystem/types.js";
-import type { ConceptSetFilter, FilterOperator } from "./types.js";
+import { type CodeSystem, type Concept } from "../codesystem/types.js";
+import { type ConceptSetFilter, type FilterOperator } from "./types.js";
 
 /** The `filter` operators the engine implements; anything else surfaces as cannot-expand. */
 const SUPPORTED_OPS: ReadonlySet<FilterOperator> = new Set<FilterOperator>([
@@ -141,6 +141,7 @@ const loadedSubsumption = new WeakMap<object, Subsumption>();
  * subsumptionOf(cs) === subsumptionOf(cs); // => true
  * subsumptionOf(cs).ancestorsOf("c").has("p"); // => true
  * ```
+ * @internal
  */
 export function subsumptionOf(cs: CodeSystem): Subsumption {
   const concepts = cs.concepts;
@@ -319,6 +320,7 @@ export function matchesFilter(
  * const c = cs.concepts.get("c");
  * c && matchesAllFilters(c, [{ property: "concept", op: "=", value: "c" }], buildSubsumption(cs)).matched; // => true
  * ```
+ * @internal
  */
 export function matchesAllFilters(
   concept: Concept,

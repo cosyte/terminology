@@ -18,12 +18,12 @@
  */
 
 import { RELA } from "./rela.js";
-import type {
-  NdcResult,
-  RxNormApproximateMatch,
-  RxNormConcept,
-  RxNormGraph,
-  RxNormNavResult,
+import {
+  type NdcResult,
+  type RxNormApproximateMatch,
+  type RxNormConcept,
+  type RxNormGraph,
+  type RxNormNavResult,
 } from "./types.js";
 
 /**

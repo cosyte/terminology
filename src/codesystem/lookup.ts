@@ -17,13 +17,13 @@
  * @packageDocumentation
  */
 
-import type { Writable } from "../common/writable.js";
-import type {
-  CodeSystem,
-  LookupOutcome,
-  LookupResult,
-  LookupUnknown,
-  ValidateCodeResult,
+import { type Writable } from "../common/writable.js";
+import {
+  type CodeSystem,
+  type LookupOutcome,
+  type LookupResult,
+  type LookupUnknown,
+  type ValidateCodeResult,
 } from "./types.js";
 
 /**

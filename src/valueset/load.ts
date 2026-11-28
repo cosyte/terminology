@@ -15,16 +15,16 @@
 
 import { FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { getArray, getBoolean, getNumber, getString, isJsonObject } from "../common/fhir-json.js";
-import type { Writable } from "../common/writable.js";
-import type {
-  ConceptRef,
-  ConceptSetComponent,
-  ConceptSetFilter,
-  ExpansionContains,
-  FilterOperator,
-  ValueSet,
-  ValueSetCompose,
-  ValueSetExpansion,
+import { type Writable } from "../common/writable.js";
+import {
+  type ConceptRef,
+  type ConceptSetComponent,
+  type ConceptSetFilter,
+  type ExpansionContains,
+  type FilterOperator,
+  type ValueSet,
+  type ValueSetCompose,
+  type ValueSetExpansion,
 } from "./types.js";
 
 /** The FHIR `valueset-toocostly` extension URL: flags a pre-computed expansion as incomplete. */

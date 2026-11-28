@@ -11,7 +11,7 @@
  * @packageDocumentation
  */
 
-import type { Coding } from "../common/coding.js";
+import { type Coding } from "../common/coding.js";
 
 /**
  * The verbatim **FHIR R4** `ConceptMap.group.element.target.equivalence` value, carried through
