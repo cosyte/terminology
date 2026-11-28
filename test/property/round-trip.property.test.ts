@@ -15,7 +15,7 @@ usePropertyBudget();
 
 import { loadConceptMap, type ConceptMap } from "../../src/index.js";
 
-/** Project a loaded {@link ConceptMap} back to a FHIR-JSON resource the loader accepts. */
+/** Project a loaded {@link ConceptMap} back to a FHIR JSON resource the loader accepts. */
 function toFhirJson(map: ConceptMap): Record<string, unknown> {
   const json: Record<string, unknown> = { resourceType: "ConceptMap" };
   if (map.url !== undefined) json["url"] = map.url;

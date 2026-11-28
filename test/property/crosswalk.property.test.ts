@@ -1,5 +1,5 @@
 /**
- * Property-based conformance tests for the Phase-5 crosswalk invariants: the never-fabricate /
+ * Property-based conformance tests for the crosswalk invariants: the never-fabricate /
  * never-invert / No-Map rules the whole library is built around, applied to the GEMs and the
  * SNOMED→ICD-10-CM complex map:
  *

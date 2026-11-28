@@ -64,7 +64,7 @@ export const SNAPSHOT_ROOT = "vendor/tx-ecosystem/tests";
 
 /**
  * The vendored snapshot's root as an absolute path, resolved from this module rather than from the
- * working directory: the job runs from `pnpm test` and from `pnpm run conformance:tx`, and a
+ * working directory: the job runs from `pnpm test` and from `pnpm run conformance`, and a
  * cwd-relative default would answer differently depending on which.
  */
 const VENDORED_ROOT = join(fileURLToPath(new URL("../../", import.meta.url)), SNAPSHOT_ROOT);

@@ -1,4 +1,4 @@
-# What the shared em and en dash gate (@cosyte/script-utils, `cosyte-no-emdash`, ST34) leaves out of
+# What the shared em and en dash gate (@cosyte/script-utils, `cosyte-no-emdash`) leaves out of
 # this repository. One entry per line, anchored at the repository root; an entry that matches no
 # tracked path is refused.
 #

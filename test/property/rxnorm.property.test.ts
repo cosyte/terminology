@@ -1,5 +1,5 @@
 /**
- * Property-based conformance tests for the Phase-6 RxNorm drug-graph invariants (roadmap §4.2):
+ * Property-based conformance tests for the RxNorm drug-graph invariants:
  *
  *   1. **Never fabricate**: every concept a navigation returns is present in the loaded graph and is
  *      the `object` of an **authored** edge from the queried subject under the followed predicate.
