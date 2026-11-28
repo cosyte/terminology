@@ -1,29 +1,22 @@
 name: Public-surface gate
 
-# Founder directive 2026-07-27: no internal project bookkeeping on any surface a consumer
-# reads. Item identifiers (`TERMINOLOGY-6`), phase and roadmap-section language
-# (`roadmap §4.1`), ADR numbers, meta-repo paths and process commentary belong in the
-# changeset, CHANGELOG.md, the commit, the PR and the roadmap, never in README.md,
-# docs-content/, the npm description, a JSDoc block a consumer's editor renders, or a
-# diagnostic message a consumer reads in their logs. `cosyte-internal-refs`, the shared gate
-# from `@cosyte/script-utils` (ST34), enforces it, configured by `scripts/internal-refs.json`.
+# No internal bookkeeping on any file in this public repository: no item, decision, or
+# standard id, no phase, plan, or wave name, no decision record number, no private repository
+# name or path, and no session id. A reader outside Cosyte cannot open what any of them points
+# to. `cosyte-internal-refs`, the shared gate from `@cosyte/script-utils`, enforces it.
 #
-# WHY A GATE AND NOT A NOTE. The founder, on the sweep that removed 149 of these across the
-# ecosystem: "it needs to not just be a memory note, but something that is addressed in the
-# workflow accordingly. This needs to not happen again." A sweep regresses the first time
-# someone writes `(roadmap §4.2)` into a module header; a job that reds does not. This
-# repository had no such gate until this file landed, on a package that is ALREADY
-# PUBLISHED to npm, so what regressed here would regress into a live tarball.
+# WHAT IT READS. Its own default surface on every run: the files under `.changeset/`,
+# `CLAUDE.md`, `AGENTS.md`, and `.github/workflows/` whole, and every comment and string literal
+# in the TypeScript and JavaScript under `src/` and `test/`. `scripts/internal-refs.json` adds
+# what is this package's own: README.md, LICENSE, docs-content/ and vendor/ucum/NOTICE.md, the
+# known project prefixes, the standards designations never to flag, and two extra rules for the
+# phase and slice phrasings this repository has caught before.
 #
-# WHAT ACTUALLY SCANS, AND WHERE THE RULE LIVES. `pnpm check:no-internal-refs`, which runs
-# `cosyte-internal-refs` from the `@cosyte/script-utils` devDependency. The job below
-# delegates the plumbing (checkout, pnpm, Node, and the install the gate needs) to the
-# shared gate workflow, which carries no pattern, no allow-list and no file selection of its
-# own: it prepares the tree, runs the command, and lets the command's exit status decide the
-# job. The rules are the shared ones; `scripts/internal-refs.json` holds what is this
-# package's own: its known project prefixes, the standards designations never to flag, its
-# public surface, and two extra rules that keep the shared gate reading at least what this
-# repository's former gate read.
+# HOW IT RUNS. `pnpm check:no-internal-refs`, which runs `cosyte-internal-refs` from the
+# `@cosyte/script-utils` devDependency. The job below delegates the plumbing (checkout, pnpm,
+# Node, and the install the gate needs) to the shared gate workflow, which carries no pattern,
+# no allow-list and no file selection of its own: it prepares the tree, runs the command, and
+# lets the command's exit status decide the job.
 #
 # THE JOB ID IS LOAD-BEARING. A called job's check run is named
 # `<caller job id> / <inner job id>`, so the job id `no-internal-refs` below publishes
@@ -31,18 +24,9 @@ name: Public-surface gate
 # Renaming the job detaches that requirement with no error anywhere, and a required
 # context nothing emits blocks every pull request.
 #
-# WHY A SEPARATE WORKFLOW, and not a job in ci.yml:
-#
-#   The shared ci pipeline is not an option. `terminology`'s `ci` job calls the shared
-#   cosyte/.github ci.yml, which runs a fixed ladder and no arbitrary repo script. Adding this there would also flip every other caller red on its next run:
-#   the measured backlog was 149 internal references across 11 repos, and remediating each
-#   is its own deliberate piece of work. A shared pipeline is the wrong place to land a rule
-#   most of its callers cannot yet satisfy.
-#
-#   Within this repo, keeping it out of ci.yml also keeps it cheap: this job is a checkout,
-#   an install and one Node process over the public markdown, the npm metadata and the
-#   source files, while ci.yml drives the full Node 22, 24, and 26 matrix plus the prepublish
-#   job.
+# WHY A SEPARATE WORKFLOW, and not a job in ci.yml. This repository's `ci` job calls the shared
+# ci.yml, which runs a fixed ladder and no repository script. This job is a checkout, an install
+# and one Node process, where ci.yml drives the full Node 22, 24, and 26 matrix.
 #
 # NO MATRIX, DELIBERATELY. Nothing the scan reads moves between Node majors. Because there is no matrix,
 # the check-run context carries no matrix suffix: it is `no-internal-refs / public-surface`,
@@ -51,17 +35,10 @@ name: Public-surface gate
 # workflow is titled "Public-surface gate", and requiring the title would silently protect
 # nothing.
 #
-# WHAT THIS DOES NOT CHECK, deliberately: the PR title, the PR body, and commit messages.
-# THIS rule says identifiers BELONG in the commit, the PR and the changeset, so a PR-text
-# half here would red on correct work. That is also why there is no `edited` trigger:
-# nothing here reads PR text, so retitling a PR cannot change the result.
-#
-# The other half of this rule, the one that keeps identifiers out of a published RELEASE
-# BODY, lives in the shared pipeline: `cosyte/.github` `scripts/release-notes.mjs assert`
-# re-reads the finished body bytes and refuses to publish a violating one. This job covers
-# the repo's own files; that one covers what gets published to the releases page. Note that
-# its INPUT is the first sentence of each changeset here, which this job treats as private:
-# open every changeset with a sentence that stands on its own once the identifier is gone.
+# WHAT THIS DOES NOT CHECK: the pull request title, body, and commit messages. That is also
+# why there is no `edited` trigger: retitling a pull request cannot change the result. The
+# shared release workflow re-reads the first sentence of each changeset in a release body and
+# refuses to publish one that carries an internal reference.
 #
 # Run it locally with `pnpm check:no-internal-refs`.
 

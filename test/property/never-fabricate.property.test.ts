@@ -1,5 +1,5 @@
 /**
- * Property-based conformance tests for the headline Phase-1 invariants:
+ * Property-based conformance tests for the headline invariants:
  *
  *   1. **Never fabricate**: every target `translate` returns is drawn verbatim from the map; an
  *      unmapped source is a typed `unmapped`, never a guessed target.

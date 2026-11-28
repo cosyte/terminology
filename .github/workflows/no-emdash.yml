@@ -1,8 +1,7 @@
 name: Em-dash gate
 
-# The brand rule (founder directive 2026-07-24, stated canonically in the knowledgebase
-# brand voice document, widened on 2026-11-07) bans the em dash (U+2014) and the en dash
-# (U+2013) outright across every Cosyte surface, and names commit messages explicitly.
+# Our writing rule bans the em dash (U+2014) and the en dash (U+2013) outright across every
+# Cosyte surface, commit messages included.
 #
 # THIS GATE DID NOT ARRIVE ON A CLEAN TREE, AND THAT ORDERING IS THE POINT. The change that
 # landed this workflow also swept 1,146 occurrences out of 97 of the 127 tracked files,
@@ -23,7 +22,7 @@ name: Em-dash gate
 #   it carries no pattern, no allow-list and no file selection of its own. It prepares the
 #   tree, installs from the lockfile, runs `pnpm check:no-emdash`, and lets that command's
 #   exit status decide the job. That command is `cosyte-no-emdash`, the one dash gate every
-#   Cosyte repository shares, from the `@cosyte/script-utils` devDependency (ST34). What
+#   Cosyte repository shares, from the `@cosyte/script-utils` devDependency. What
 #   this repository leaves out of it is `scripts/check-no-emdash.exclude`: the CHANGELOG
 #   archive below its boundary heading, and nothing else.
 #

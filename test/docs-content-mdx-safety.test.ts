@@ -7,8 +7,9 @@ import { describe, expect, it } from "vitest";
  * MDX-safety gate over `docs-content/`.
  *
  * WHY THIS EXISTS, and it is not a style rule. Everything in `docs-content/` is packed into
- * `docs-content.tar.gz`, fetched by `cosyte/docs`, and compiled **as MDX**. MDX is stricter than
- * CommonMark, so a construct that is perfectly valid markdown here can be a syntax error there.
+ * `docs-content.tar.gz`, fetched by the build of docs.cosyte.com, and compiled **as MDX**. MDX is
+ * stricter than CommonMark, so a construct that is perfectly valid markdown here can be a syntax
+ * error there.
  *
  * On 2026-07-29 this package shipped `@cosyte/terminology@v0.0.2` carrying three copies of the
  * CommonMark autolink `<https://ucum.org/license>`. MDX reads the `<` as the start of JSX, `https`
@@ -21,16 +22,14 @@ import { describe, expect, it } from "vitest";
  * they stopped **docs.cosyte.com deploying at all**, for every package in the ecosystem. The first
  * push to that repo's `main` after this version published failed outright.
  *
- * WHY A GATE AND NOT A ONE-TIME FIX, in the founder's own framing for the internal-refs gate:
- * "it needs to not just be a memory note, but something that is addressed in the workflow
- * accordingly. This needs to not happen again." A published release is **immutable** and the docs
- * fetcher re-downloads it forever, so a bad autolink cannot be recalled: cleaning this repo's `main`
- * does nothing for `v0.0.2`, which stays mounted as an archived version indefinitely. The
- * consumer-side remedy is a mount-time rewrite in `cosyte/docs`
- * (`scripts/versioning/public-surface-scrub.ts`, rule 9). **That is a floor, not a licence to let
- * this regress** -- the same relationship the em-dash and internal-identifier rules already have
- * with that scrub. This file is the source-side half, and it is the one that keeps a broken byte out
- * of an immutable tarball in the first place.
+ * WHY A GATE AND NOT A ONE-TIME FIX. A note does not stop the next autolink; a test that fails
+ * does. A published release is **immutable** and the docs fetcher re-downloads it forever, so a bad
+ * autolink cannot be recalled: cleaning this repo's `main` does nothing for `v0.0.2`, which stays
+ * mounted as an archived version indefinitely. The consumer-side remedy is a rewrite the docs site
+ * applies when it mounts an archived version. **That is a floor, not a licence to let this
+ * regress** -- the same relationship the em-dash and internal-identifier rules already have with
+ * that scrub. This file is the source-side half, and it is the one that keeps a broken byte out of
+ * an immutable tarball in the first place.
  *
  * WRITE `[https://x](https://x)` INSTEAD, which is what MDX's own error message asks for, and what
  * the three fixed lines now use.

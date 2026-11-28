@@ -1,5 +1,5 @@
 /**
- * Property-based conformance tests for the Phase-4 UCUM invariants:
+ * Property-based conformance tests for the UCUM invariants:
  *
  *   1. **Total & fail-safe**: `validateUcum` over *any* string returns a well-typed result and
  *      never throws; an invalid unit is always the typed `TERM_UCUM_INVALID` outcome, never a guess.
