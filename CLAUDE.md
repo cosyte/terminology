@@ -8,18 +8,9 @@ RxNorm queries, over data the caller supplies. It ships no code-system release.
 
 ## Gate
 
-Required: `ci / verify (22, ubuntu-latest)`, `ci / verify (24, ubuntu-latest)`, `ci / actionlint`,
-`codeql / analyze (javascript-typescript)`, `no-internal-refs / public-surface`, and
-`no-emdash / tracked-files`. CI also runs Node 26, Windows, macOS, Bun, Deno, `coverage-ratchet`,
-`mutation`, `scaling-gate`, `examples`, `standards`, `pr-title`, PR-text dashes. In order:
-
-```sh
-pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm format:check
-pnpm phi-scan && pnpm test && pnpm test:coverage && pnpm quality:check --base origin/main
-pnpm build && pnpm attw && pnpm examples && pnpm phi-scan examples/README.md examples/*.ts
-pnpm check:readme && pnpm check:claude-card && pnpm check:catalog && pnpm check:process
-pnpm check:no-emdash && pnpm check:no-internal-refs
-```
+The gate is `## The gate` in `AGENTS.md`, in CI's order. Run it from the repo root after `git add`,
+with pnpm 10.34.5 (the `packageManager` pin) first on PATH. Which checks block a merge is in the
+ruleset: `gh api repos/cosyte/terminology/rules/branches/main`.
 
 ## Hazard
 
