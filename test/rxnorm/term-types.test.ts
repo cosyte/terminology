@@ -27,7 +27,7 @@
  * properties.json` for identity, `/REST/rxcui/{id}/related.json?rela={rela}` for the authored edge),
  * not against a sibling fixture, because mislabelled identifiers are a repeat defect class in this
  * directory. The rows themselves are synthetic assemblies in the real RRF wire format; RxNorm's
- * normalized identifiers and names are public domain (roadmap §5) and no RxNorm content ships in the
+ * normalized identifiers and names are public domain and no RxNorm content ships in the
  * package. No patient data appears anywhere (not PHI).
  */
 

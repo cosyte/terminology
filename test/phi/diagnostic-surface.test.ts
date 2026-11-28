@@ -29,7 +29,7 @@
  * *mechanism* that makes it so (which kinds of string a message may be assembled from, and the
  * factories whose `string` parameters are engine-owned rather than caller-owned) is stated in
  * exactly one place, the module docblock of `src/common/diagnostics.ts`. Do not restate it here.
- * Three successive drafts of this slice restated it and got it wrong each time, in a file no gate in
+ * Three successive drafts of this file restated it and got it wrong each time, in a file no gate in
  * this repo can grade, because no gate can read an English sentence.
  *
  * ## Reach, and exactly how much it proves
