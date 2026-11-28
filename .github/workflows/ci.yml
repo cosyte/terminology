@@ -47,12 +47,11 @@ jobs:
   # the Node lines CI runs. Repo-specific extra jobs (an examples smoke, for one) are added on top of
   # this caller, never instead of it.
   #
-  # Every shared workflow in this repository is called at a published reference, by name: the
-  # callers in the other workflow files at `workflows-2026-11-08-c0db8d8e5927`, the weekly mutation
-  # and nightly property callers and this one at `workflows-2026-11-10-398cd4ded647` (see below). A
-  # reference names one commit of cosyte/.github and never another (its release there is
-  # immutable), so nothing upstream reaches this pipeline until a change here moves a caller to a
-  # newer one. Its release notes say what a caller adopting it must act on:
+  # Every shared workflow in this repository is called at one published reference, the same in
+  # every caller and moved in all of them together, written as its full commit SHA with the
+  # reference name in a comment. A reference names one commit of cosyte/.github and never another
+  # (its release there is immutable), so nothing upstream reaches this pipeline until a change here
+  # moves the callers to a newer one. Its release notes say what a caller adopting it must act on:
   # https://github.com/cosyte/.github/releases
   # The shared pipeline's optional PHI-scan step is switched on. `pnpm phi-scan` runs
   # `cosyte-phi-scan` from @cosyte/script-utils (ST34): the cross-cutting SSN and email floor over
@@ -77,7 +76,7 @@ jobs:
   # below stays on. The full reading, the budgets and the profile are in bench-reading.yml; the
   # full mutation run is weekly-mutation.yml, and the deep property run nightly-properties.yml.
   ci:
-    uses: cosyte/.github/.github/workflows/ci.yml@398cd4ded647dddd9f2e220ceb042840f59e1426 # workflows-2026-11-10-398cd4ded647
+    uses: cosyte/.github/.github/workflows/ci.yml@ee3e8abed80294c3bb6bfcb4a6e54330be2df8b1 # workflows-2026-11-28-ee3e8abed802
     with:
       os: '["ubuntu-latest", "macos-latest"]'
       run-phi-scan: true
