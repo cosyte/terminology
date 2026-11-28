@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.9
+
+### Patch Changes
+
+- 48d6010: The README's Install section names the 0.1 release line in place of an exact version, and its pinned install example, `npm install --save-exact @cosyte/terminology`, names no version.
+
+  Before, it named `^0.1.7` and `@cosyte/terminology@0.1.7`, a version behind the package it shipped in.
+
+- 9d26acf: The source now writes every type-only import with an inline `type` specifier, and the eight exports that are not part of the public API carry `@internal`; the published JavaScript and type declarations are unchanged.
+- 86ec4cf: The npm package now carries `TRADEMARKS.md`, the statement of which organizations' names the package uses and why; it was tracked in the repository but not listed in `files`, so it never reached an install.
+
+  `vendor/ucum/NOTICE.md` now names the generated module that embeds the UCUM unit table at its new path, `src/generated/ucum-essence-data.ts`. The table itself is unchanged and still embedded byte for byte.
+
 ## 0.1.8
 
 ### Patch Changes

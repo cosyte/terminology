@@ -133,7 +133,7 @@
  * typeof VERSION; // => "string"
  * ```
  */
-export const VERSION: string = "0.1.8";
+export const VERSION: string = "0.1.9";
 
 // ── Value types ──────────────────────────────────────────────────────────────────────────────
 export { coding, codeableConcept, type Coding, type CodeableConcept } from "./common/coding.js";
