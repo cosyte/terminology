@@ -95,7 +95,7 @@ const COVERAGE_DIRS = [
 
 /**
  * Test files that cannot run under one runtime, each named with its reason. CI runs the suite on
- * Node in `verify` (Linux, macOS) and `windows`, and again under Bun and under Deno.
+ * Node in `verify` (Linux, macOS, and Windows), and again under Bun and under Deno.
  *
  * - Deno, `test/docs-content.test.ts`: it builds the package first, and tsup's declaration build
  *   cannot load TypeScript under Deno ("You need to install \"typescript\" in your project",
