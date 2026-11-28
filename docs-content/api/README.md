@@ -4095,7 +4095,7 @@ TERM_TYPES.SCDF; // => "Semantic Clinical Drug Form"
 
 ### VERSION
 
-> `const` **VERSION**: `string` = `"0.1.8"`
+> `const` **VERSION**: `string` = `"0.1.9"`
 
 Library version string, kept in lockstep with `package.json#version`.
 
