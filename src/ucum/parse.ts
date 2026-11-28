@@ -10,13 +10,13 @@
  */
 
 import { loadUcumEssence } from "./essence.js";
-import type {
-  ComponentNode,
-  SimpleUnitNode,
-  UcumAtom,
-  UcumEssence,
-  UcumPrefix,
-  UnitNode,
+import {
+  type ComponentNode,
+  type SimpleUnitNode,
+  type UcumAtom,
+  type UcumEssence,
+  type UcumPrefix,
+  type UnitNode,
 } from "./types.js";
 
 /** A successful parse (the AST) or a value-free failure reason. */

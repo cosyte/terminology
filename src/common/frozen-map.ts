@@ -65,6 +65,7 @@ interface FrozenMapView<K, V> extends ReadonlyMap<K, V> {
  * const view = frozenMap(new Map([["a", 1]]), "the example map");
  * view.get("a"); // => 1
  * ```
+ * @internal
  */
 export function frozenMap<K, V>(source: Map<K, V>, what: string): ReadonlyMap<K, V> {
   const refuse = (): never => {

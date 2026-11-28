@@ -14,9 +14,9 @@
  * @packageDocumentation
  */
 
-import type { Coding } from "../common/coding.js";
-import type { DiagnosticCode } from "../common/diagnostics.js";
-import type { CodeSystem } from "../codesystem/types.js";
+import { type Coding } from "../common/coding.js";
+import { type DiagnosticCode } from "../common/diagnostics.js";
+import { type CodeSystem } from "../codesystem/types.js";
 
 /**
  * A FHIR R4 `ValueSet.compose.include.filter` operator: the subset the engine implements plus the

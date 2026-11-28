@@ -1,5 +1,5 @@
 import { assertProperty, resolvePropertyRun } from "@cosyte/test-utils";
-import type { IProperty } from "fast-check";
+import { type IProperty } from "fast-check";
 import { expect, vi } from "vitest";
 
 /**

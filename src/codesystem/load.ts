@@ -10,12 +10,12 @@
  */
 
 import { frozenMap } from "../common/frozen-map.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { parseCsvSource } from "./csv.js";
 import { parseFhirCodeSystem } from "./fhir.js";
 import { parseFixedWidth } from "./fixed-width.js";
 import { parseRrf } from "./rrf.js";
-import type { CodeSystem, CodeSystemSource, Concept, LoadWarning } from "./types.js";
+import { type CodeSystem, type CodeSystemSource, type Concept, type LoadWarning } from "./types.js";
 
 /**
  * The concepts views {@link loadCodeSystem} made. Each is a frozen view over a map nothing else
@@ -43,6 +43,7 @@ const loadedConcepts = new WeakSet<object>();
  * isLoadedConcepts(cs.concepts); // => true
  * isLoadedConcepts(new Map(cs.concepts)); // => false
  * ```
+ * @internal
  */
 export function isLoadedConcepts(concepts: ReadonlyMap<string, Concept>): boolean {
   return loadedConcepts.has(concepts);

@@ -19,14 +19,14 @@
 
 import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { getArray, getBoolean, getNumber, getString, isJsonObject } from "../common/fhir-json.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { makeStatus } from "./status.js";
-import type {
-  Concept,
-  ConceptStatus,
-  FhirCodeSystemSource,
-  LoadWarning,
-  Property,
+import {
+  type Concept,
+  type ConceptStatus,
+  type FhirCodeSystemSource,
+  type LoadWarning,
+  type Property,
 } from "./types.js";
 
 /** Read a FHIR `property.value[x]` into a primitive Property value, or `undefined` if none present. */

@@ -25,16 +25,16 @@
  * @packageDocumentation
  */
 
-import type { CodeSystem } from "../codesystem/types.js";
-import type { Coding } from "../common/coding.js";
-import type { Writable } from "../common/writable.js";
+import { type CodeSystem } from "../codesystem/types.js";
+import { type Coding } from "../common/coding.js";
+import { type Writable } from "../common/writable.js";
 import { matchesAllFilters, subsumptionOf, unsupportedOps } from "./filters.js";
-import type {
-  ConceptSetComponent,
-  ExpansionContext,
-  ExpansionDiagnostic,
-  ValueSet,
-  ValueSetMembership,
+import {
+  type ConceptSetComponent,
+  type ExpansionContext,
+  type ExpansionDiagnostic,
+  type ValueSet,
+  type ValueSetMembership,
 } from "./types.js";
 
 /** Every caller names the component, reference, or expansion it could not decide, so a path is always given. */

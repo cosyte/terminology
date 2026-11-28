@@ -17,9 +17,9 @@
 
 import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { ownString } from "../common/own-string.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
-import type { Concept, CsvSource, LoadWarning, Property } from "./types.js";
+import { type Concept, type CsvSource, type LoadWarning, type Property } from "./types.js";
 
 const QUOTE = 0x22;
 const COMMA = 0x2c;

@@ -18,9 +18,9 @@
  */
 
 import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
-import type { Writable } from "../common/writable.js";
+import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
-import type { Concept, LoadWarning, Property, RrfSource } from "./types.js";
+import { type Concept, type LoadWarning, type Property, type RrfSource } from "./types.js";
 
 /**
  * Split one RRF line into its fields, dropping the single reserved trailing pipe.

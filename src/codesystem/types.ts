@@ -13,7 +13,7 @@
  * @packageDocumentation
  */
 
-import type { DiagnosticCode } from "../common/diagnostics.js";
+import { type DiagnosticCode } from "../common/diagnostics.js";
 
 /**
  * A concept's normalized activity: whether it is a clean, current, usable code, or carries a

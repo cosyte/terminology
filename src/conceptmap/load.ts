@@ -13,15 +13,15 @@
 
 import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
 import { getArray, getString, isJsonObject } from "../common/fhir-json.js";
-import type { Writable } from "../common/writable.js";
-import type {
-  ConceptMap,
-  ConceptMapElement,
-  ConceptMapGroup,
-  ConceptMapTarget,
-  ConceptMapUnmapped,
-  R4Equivalence,
-  UnmappedMode,
+import { type Writable } from "../common/writable.js";
+import {
+  type ConceptMap,
+  type ConceptMapElement,
+  type ConceptMapGroup,
+  type ConceptMapTarget,
+  type ConceptMapUnmapped,
+  type R4Equivalence,
+  type UnmappedMode,
 } from "./types.js";
 
 const R4_EQUIVALENCES: ReadonlySet<string> = new Set<R4Equivalence>([
@@ -118,6 +118,7 @@ const loadedGroups = new WeakSet<object>();
  * group !== undefined && isLoadedGroup(group); // => true
  * isLoadedGroup({ element: [] }); // => false
  * ```
+ * @internal
  */
 export function isLoadedGroup(group: ConceptMapGroup): boolean {
   return loadedGroups.has(group);

@@ -14,13 +14,13 @@
  */
 
 import { parseUcum } from "./parse.js";
-import type {
-  ComponentNode,
-  LinearReduction,
-  Reduction,
-  SimpleUnitNode,
-  UcumAtom,
-  UnitNode,
+import {
+  type ComponentNode,
+  type LinearReduction,
+  type Reduction,
+  type SimpleUnitNode,
+  type UcumAtom,
+  type UnitNode,
 } from "./types.js";
 
 /** Multiply two linear reductions (add dimension exponents, multiply factors). */

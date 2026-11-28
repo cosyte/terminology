@@ -25,19 +25,19 @@
 import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
 import { frozenMap } from "../common/frozen-map.js";
 import { ownString } from "../common/own-string.js";
-import type { Writable } from "../common/writable.js";
-import type {
-  CrosswalkNoMap,
-  CrosswalkUnmapped,
-  GemApplyResult,
-  GemChoiceList,
-  GemDirection,
-  GemEntry,
-  GemFlags,
-  GemLoadWarning,
-  GemMap,
-  GemMatched,
-  GemScenario,
+import { type Writable } from "../common/writable.js";
+import {
+  type CrosswalkNoMap,
+  type CrosswalkUnmapped,
+  type GemApplyResult,
+  type GemChoiceList,
+  type GemDirection,
+  type GemEntry,
+  type GemFlags,
+  type GemLoadWarning,
+  type GemMap,
+  type GemMatched,
+  type GemScenario,
 } from "./types.js";
 
 /** The diagnosis GEM No-Map target sentinel: the source has no valid ICD equivalent. */

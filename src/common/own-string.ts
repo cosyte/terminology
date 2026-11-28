@@ -32,6 +32,7 @@ const VIEW_MIN_LENGTH = 13;
  *
  * ownString("Creatinine [Mass/volume] in Serum"); // => "Creatinine [Mass/volume] in Serum"
  * ```
+ * @internal
  */
 export function ownString(s: string): string {
   return s.length < VIEW_MIN_LENGTH ? s : ` ${s}`.slice(1);

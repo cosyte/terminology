@@ -13,7 +13,7 @@
  */
 
 import { UCUM_ESSENCE_XML } from "./essence-data.generated.js";
-import type { UcumAtom, UcumEssence, UcumPrefix } from "./types.js";
+import { type UcumAtom, type UcumEssence, type UcumPrefix } from "./types.js";
 
 /** Read an XML attribute value (`name="value"`) from an element's opening tag. */
 function attr(tag: string, name: string): string | undefined {
@@ -60,6 +60,7 @@ function readValue(block: string): { factor: number; unit: string } | undefined 
  * const table = parseEssence('<root><base-unit Code="m" dim="L"><name>m</name></base-unit></root>');
  * table.atomByCode.get("m")?.base; // => true
  * ```
+ * @internal
  */
 export function parseEssence(xml: string): UcumEssence {
   const prefixes: UcumPrefix[] = [];

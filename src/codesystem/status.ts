@@ -13,8 +13,8 @@
  */
 
 import { DIAGNOSTIC_CODES } from "../common/diagnostics.js";
-import type { Writable } from "../common/writable.js";
-import type { ConceptActivity, ConceptStatus, StatusMapper } from "./types.js";
+import { type Writable } from "../common/writable.js";
+import { type ConceptActivity, type ConceptStatus, type StatusMapper } from "./types.js";
 
 /**
  * The default raw-token → {@link ConceptActivity} mapping, case-insensitive.
