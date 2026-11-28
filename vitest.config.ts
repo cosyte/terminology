@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { configDefaults } from "vitest/config";
 
 import { cosyteVitest } from "@cosyte/vitest-config";
@@ -5,18 +7,19 @@ import { cosyteVitest } from "@cosyte/vitest-config";
 /**
  * Vitest config for @cosyte/terminology from the shared @cosyte/vitest-config standard.
  *
- * Coverage is gated at 100% for lines, branches, functions and statements, across `src/` as a whole
- * and on **every** source directory on its own, so a well-covered directory cannot carry a poorly
- * covered one. This is a terminology **engine**, not a wire parser, so the layout is `common/` (value
+ * Coverage is gated at the floor in `quality-floor.json` (100% for lines, branches, functions and
+ * statements), the one place the numbers are written, across `src/` as a whole and on **every**
+ * source directory on its own, so a well-covered directory cannot carry a poorly covered one. This is a terminology **engine**, not a wire parser, so the layout is `common/` (value
  * types + diagnostics), `systems/` (the code-system identity resolver), `conceptmap/` (the $translate
  * engine), `codesystem/`, `valueset/`, `ucum/`, `crosswalk/` (diagnosis-code translation: GEMs,
  * SNOMED -> ICD-10-CM) and `rxnorm/` (the drug graph, whose edge-direction convention a wrong branch
  * would silently invert; it is pinned per relation family in `test/rxnorm/direction.test.ts`).
  *
- * A threshold here only rises. A line no input through the public API can reach carries an inline
- * `v8 ignore` comment naming its reason, never a lowered number: mostly a `noUncheckedIndexedAccess`
- * fallback on an index a check just above has proven in range. A sparse or forged array, a missing
- * optional field, or an object a caller builds by hand IS reachable and gets a test instead.
+ * A floor only rises (`pnpm quality:raise`). A line no input through the public API can reach
+ * carries an inline `v8 ignore` comment naming its reason, never a lowered number: mostly a
+ * `noUncheckedIndexedAccess` fallback on an index a check just above has proven in range. A sparse
+ * or forged array, a missing optional field, or an object a caller builds by hand IS reachable and
+ * gets a test instead.
  *
  * **Every arm is covered by a deterministic test, not by a fast-check draw.** fast-check draws a fresh
  * random seed every run and this repo pins none, so an arm reached *only* by a property test's
@@ -104,14 +107,25 @@ const COVERAGE_DIRS = [
  */
 const RUNTIME_EXCLUDES = "Deno" in globalThis ? ["test/docs-content.test.ts"] : [];
 
-/** Every metric at 100. */
-const FULL = { lines: 100, branches: 100, functions: 100, statements: 100 };
+/** The coverage floor in `quality-floor.json`, for every metric, globally and per directory. */
+interface CoverageFloor {
+  readonly lines: number;
+  readonly branches: number;
+  readonly functions: number;
+  readonly statements: number;
+}
+
+const qualityFloor = JSON.parse(
+  readFileSync(new URL("quality-floor.json", import.meta.url), "utf8"),
+) as { packages: { ".": { coverage: CoverageFloor } } };
+const { lines, branches, functions, statements } = qualityFloor.packages["."].coverage;
+const FLOOR = { lines, branches, functions, statements };
 
 export default cosyteVitest({
   coverageDirs: COVERAGE_DIRS,
   coverageThresholds: {
-    ...FULL,
-    ...Object.fromEntries(COVERAGE_DIRS.map((dir) => [`src/${dir}/**`, FULL])),
+    ...FLOOR,
+    ...Object.fromEntries(COVERAGE_DIRS.map((dir) => [`src/${dir}/**`, { ...FLOOR }])),
   },
   test: {
     globals: false,
