@@ -107,7 +107,7 @@
     "clean": "rm -rf dist coverage",
     "pack:docs": "cosyte-process pack-docs",
     "attw": "cosyte-attw",
-    "version": "changeset version && cosyte-process sync-version && cosyte-process format && cosyte-docs-reference",
+    "version": "changeset version && cosyte-process sync-version && cosyte-docs-reference && cosyte-process format",
     "release": "changeset publish",
     "prepublishOnly": "pnpm clean && pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm attw",
     "prepare": "command -v simple-git-hooks >/dev/null 2>&1 && simple-git-hooks 1>&2 || true"
