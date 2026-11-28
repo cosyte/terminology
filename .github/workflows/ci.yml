@@ -149,6 +149,9 @@ jobs:
   # five verb scripts and four variants delegate exactly, cosyte-process.config.json is valid, and
   # the direct `vitest` is exactly the version process runs. `pnpm test` also runs that check
   # (test/scripts/process-wiring.test.ts), which is what puts it inside the required `ci / verify`.
+  # Then the docs-content structure check, and the check that docs-content/api/ is exactly what
+  # `cosyte-docs-reference` generates from the TSDoc in src/ (the `version` script regenerates it at
+  # release).
   standards:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -166,3 +169,7 @@ jobs:
       - run: pnpm check:claude-card
       - run: pnpm check:catalog
       - run: pnpm check:process
+      - name: docs-content structure (cosyte-docs-content)
+        run: pnpm check:docs-content
+      - name: The generated API reference matches the source (cosyte-docs-reference --check)
+        run: pnpm check:docs-reference
