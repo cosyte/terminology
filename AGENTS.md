@@ -43,6 +43,8 @@ pnpm check:readme
 pnpm check:claude-card
 pnpm check:catalog
 pnpm check:process
+pnpm check:docs-content
+pnpm check:docs-reference
 pnpm check:no-emdash
 pnpm check:no-internal-refs
 ```
@@ -58,6 +60,8 @@ pnpm check:no-internal-refs
 - `pnpm test:perf` holds the scaling gates. CI reads it on a hosted runner; on a developer machine
   its reading is context, not a verdict.
 - `pnpm examples` needs `pnpm build` first: the examples import the package through its `exports`.
+- `check:docs-reference` fails when `docs-content/api/` differs from what the TSDoc in `src/`
+  generates: run `pnpm exec cosyte-docs-reference` and commit the pages it writes.
 - Then pipe the pull request title, its body, and each commit message through
   `pnpm check:no-emdash --stdin <label>`: CI checks those too.
 
