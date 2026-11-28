@@ -34,7 +34,11 @@ const cs = loadCodeSystem({
     version: "2026-01",
     concept: [
       { code: "BLD", display: "Blood", concept: [{ code: "SER", display: "Serum" }] },
-      { code: "OLD", display: "Retired specimen", property: [{ code: "inactive", valueBoolean: true }] },
+      {
+        code: "OLD",
+        display: "Retired specimen",
+        property: [{ code: "inactive", valueBoolean: true }],
+      },
       { display: "A concept with no code" },
     ],
   },
@@ -104,7 +108,12 @@ const cs = loadCodeSystem({
   content: csv,
   url: "http://loinc.org",
   version: "stand-in",
-  columns: { code: "LOINC_NUM", display: "LONG_COMMON_NAME", status: "STATUS", properties: ["CLASS"] },
+  columns: {
+    code: "LOINC_NUM",
+    display: "LONG_COMMON_NAME",
+    status: "STATUS",
+    properties: ["CLASS"],
+  },
 });
 
 cs.count; // => 2
@@ -131,7 +140,10 @@ const row = (order: string, code: string, flag: string, text: string): string =>
 
 const cs = loadCodeSystem({
   format: "fixed-width",
-  content: [row("00001", "A00", "0", "Cholera"), row("00002", "A000", "1", "Cholera due to Vibrio cholerae 01, biovar cholerae")].join("\n"),
+  content: [
+    row("00001", "A00", "0", "Cholera"),
+    row("00002", "A000", "1", "Cholera due to Vibrio cholerae 01, biovar cholerae"),
+  ].join("\n"),
   url: "http://hl7.org/fhir/sid/icd-10-cm",
   fields: ICD10CM_ORDER_FILE_FIELDS,
 });

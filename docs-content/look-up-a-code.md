@@ -53,7 +53,10 @@ import { loadCodeSystem, lookup, validateCode } from "@cosyte/terminology";
 
 const cs = loadCodeSystem({
   format: "fhir",
-  resource: { resourceType: "CodeSystem", concept: [{ code: "CREAT", display: "Creatinine, serum" }] },
+  resource: {
+    resourceType: "CodeSystem",
+    concept: [{ code: "CREAT", display: "Creatinine, serum" }],
+  },
 });
 
 lookup(cs, "GLU"); // => { found: false, code: "TERM_CODE_UNKNOWN", input: "GLU" }
@@ -100,7 +103,11 @@ import { loadCodeSystem, validateCode } from "@cosyte/terminology";
 const cs = loadCodeSystem({
   format: "fixed-width",
   content: "A00  0 Cholera\nA000 1 Cholera due to Vibrio cholerae 01, biovar cholerae",
-  fields: { code: { start: 0, end: 4 }, billable: { at: 5, billableValue: "1" }, display: { start: 7 } },
+  fields: {
+    code: { start: 0, end: 4 },
+    billable: { at: 5, billableValue: "1" },
+    display: { start: 7 },
+  },
 });
 
 const header = validateCode(cs, "A00");

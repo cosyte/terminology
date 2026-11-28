@@ -85,7 +85,10 @@ const blood = loadValueSet({
 });
 
 // The code system the filter needs was not passed.
-const check = validateCodeInValueSet({ system: "http://example.org/fhir/CodeSystem/specimens", code: "SER" }, blood);
+const check = validateCodeInValueSet(
+  { system: "http://example.org/fhir/CodeSystem/specimens", code: "SER" },
+  blood,
+);
 
 check.undetermined; // => true
 check.undetermined ? check.code : "decided"; // => "TERM_VALUESET_CANNOT_EXPAND"
@@ -119,10 +122,16 @@ const page = loadValueSet({
   },
 });
 
-const listed = validateCodeInValueSet({ system: "http://example.org/fhir/CodeSystem/specimens", code: "SER" }, page);
+const listed = validateCodeInValueSet(
+  { system: "http://example.org/fhir/CodeSystem/specimens", code: "SER" },
+  page,
+);
 listed.undetermined ? "undetermined" : listed.result; // => true
 
-const absent = validateCodeInValueSet({ system: "http://example.org/fhir/CodeSystem/specimens", code: "UR" }, page);
+const absent = validateCodeInValueSet(
+  { system: "http://example.org/fhir/CodeSystem/specimens", code: "UR" },
+  page,
+);
 absent.undetermined; // => true
 ```
 

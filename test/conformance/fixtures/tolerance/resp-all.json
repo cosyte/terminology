@@ -1,8 +1,5 @@
 {
-  "$optional-properties$": [
-    "id",
-    "compose"
-  ],
+  "$optional-properties$": ["id", "compose"],
   "resourceType": "ValueSet",
   "id": "$id$",
   "url": "http://example.org/fixture/ValueSet/all",
@@ -16,9 +13,7 @@
         "display": "Alpha"
       },
       {
-        "$optional-properties$": [
-          "display"
-        ],
+        "$optional-properties$": ["display"],
         "system": "http://example.org/fixture/CodeSystem/basic",
         "code": "b",
         "display": "a display the engine never produces"

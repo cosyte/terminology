@@ -27,7 +27,9 @@ const graph = loadRxNormGraph({
     "2|ENG||||||||||RXNORM|SCDC||lisinopril 10 MG||N||",
     "3|ENG||||||||||RXNORM|SCD||lisinopril 10 MG Oral Tablet||N||",
   ].join("\n"),
-  rel: ["1|||RN|2|||has_ingredient|||RXNORM||||||", "2|||RN|3|||consists_of|||RXNORM||||||"].join("\n"),
+  rel: ["1|||RN|2|||has_ingredient|||RXNORM||||||", "2|||RN|3|||consists_of|||RXNORM||||||"].join(
+    "\n",
+  ),
   version: "RXNORM_2026AA",
 });
 
@@ -57,7 +59,9 @@ const graph = loadRxNormGraph({
     "2|ENG||||||||||RXNORM|SCDC||lisinopril 10 MG||N||",
     "3|ENG||||||||||RXNORM|SCD||lisinopril 10 MG Oral Tablet||N||",
   ].join("\n"),
-  rel: ["1|||RN|2|||has_ingredient|||RXNORM||||||", "2|||RN|3|||consists_of|||RXNORM||||||"].join("\n"),
+  rel: ["1|||RN|2|||has_ingredient|||RXNORM||||||", "2|||RN|3|||consists_of|||RXNORM||||||"].join(
+    "\n",
+  ),
 });
 
 // The clinical drug has no ingredient edge of its own.
@@ -159,7 +163,10 @@ names, and `RELA_INVERSE` pairs each with its inverse.
 import { loadRxNormGraph, relatedByRela, RELA, RELA_INVERSE } from "@cosyte/terminology";
 
 const graph = loadRxNormGraph({
-  conso: ["3|ENG||||||||||RXNORM|SCD||lisinopril 10 MG Oral Tablet||N||", "7|ENG||||||||||RXNORM|DF||Oral Tablet||N||"].join("\n"),
+  conso: [
+    "3|ENG||||||||||RXNORM|SCD||lisinopril 10 MG Oral Tablet||N||",
+    "7|ENG||||||||||RXNORM|DF||Oral Tablet||N||",
+  ].join("\n"),
   rel: "7|||RN|3|||has_dose_form|||RXNORM||||||",
 });
 

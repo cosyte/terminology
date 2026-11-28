@@ -26,7 +26,14 @@ const specimens = loadCodeSystem({
     resourceType: "CodeSystem",
     url: "http://example.org/fhir/CodeSystem/specimens",
     concept: [
-      { code: "BLD", display: "Blood", concept: [{ code: "SER", display: "Serum" }, { code: "PLAS", display: "Plasma" }] },
+      {
+        code: "BLD",
+        display: "Blood",
+        concept: [
+          { code: "SER", display: "Serum" },
+          { code: "PLAS", display: "Plasma" },
+        ],
+      },
       { code: "UR", display: "Urine" },
     ],
   },
@@ -71,17 +78,17 @@ member's display is the value set's own, or else the release's; when neither has
 
 The filter operators:
 
-| Operator        | Selects                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------- |
-| `is-a`          | the code named in `value` and everything below it in the release's hierarchy                 |
-| `descendent-of` | everything below the code named in `value`, not the code itself                               |
-| `is-not-a`      | every code that is not `value` and not below it                                               |
+| Operator        | Selects                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `is-a`          | the code named in `value` and everything below it in the release's hierarchy                   |
+| `descendent-of` | everything below the code named in `value`, not the code itself                                |
+| `is-not-a`      | every code that is not `value` and not below it                                                |
 | `=`             | codes whose property (named in `property`) has the value; with `property: "concept"`, the code |
-| `in`            | codes whose property has one of the comma-separated values                                    |
-| `not-in`        | codes whose property has none of the comma-separated values                                   |
+| `in`            | codes whose property has one of the comma-separated values                                     |
+| `not-in`        | codes whose property has none of the comma-separated values                                    |
 | `exists`        | codes that have (`value: "true"`) or lack (`value: "false"`) the property                      |
-| `regex`         | not implemented: the component is reported, never guessed                                     |
-| `generalizes`   | not implemented: the component is reported, never guessed                                     |
+| `regex`         | not implemented: the component is reported, never guessed                                      |
+| `generalizes`   | not implemented: the component is reported, never guessed                                      |
 
 The hierarchy is the release's own: the nesting of a FHIR `CodeSystem`, or `parent` properties. The
 engine does not compute subsumption across two releases.
@@ -142,7 +149,10 @@ const listed = loadValueSet({
   resourceType: "ValueSet",
   compose: {
     include: [
-      { system: "http://example.org/fhir/CodeSystem/specimens", concept: [{ code: "SER" }, { code: "XYZ" }] },
+      {
+        system: "http://example.org/fhir/CodeSystem/specimens",
+        concept: [{ code: "SER" }, { code: "XYZ" }],
+      },
     ],
   },
 });
@@ -174,7 +184,9 @@ const page = loadValueSet({
   resourceType: "ValueSet",
   expansion: {
     total: 3,
-    contains: [{ system: "http://example.org/fhir/CodeSystem/specimens", code: "SER", display: "Serum" }],
+    contains: [
+      { system: "http://example.org/fhir/CodeSystem/specimens", code: "SER", display: "Serum" },
+    ],
   },
 });
 

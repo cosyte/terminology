@@ -4,10 +4,7 @@
       "name": "simple-cases",
       "mode": "general",
       "description": "a recorded response the engine does not answer",
-      "setup": [
-        "cs.json",
-        "vs-all.json"
-      ],
+      "setup": ["cs.json", "vs-all.json"],
       "tests": [
         {
           "name": "member-the-engine-does-not-return",

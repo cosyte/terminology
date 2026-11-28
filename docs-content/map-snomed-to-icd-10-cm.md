@@ -51,9 +51,33 @@ import { loadComplexMap, applyComplexMap } from "@cosyte/terminology";
 const map = loadComplexMap({
   format: "rows",
   rows: [
-    { source: "10000001", group: 1, priority: 1, rule: "IFA 10000009 | Age at onset (invented) | < 18.0 years", advice: "IF AGE AT ONSET < 18.0 YEARS CHOOSE TGT2", target: "TGT2", category: "447639009" },
-    { source: "10000001", group: 1, priority: 2, rule: "OTHERWISE TRUE", advice: "ALWAYS TGT3", target: "TGT3", category: "447637006" },
-    { source: "10000001", group: 2, priority: 1, rule: "TRUE", advice: "ALWAYS TGT4", target: "TGT4", category: "447637006" },
+    {
+      source: "10000001",
+      group: 1,
+      priority: 1,
+      rule: "IFA 10000009 | Age at onset (invented) | < 18.0 years",
+      advice: "IF AGE AT ONSET < 18.0 YEARS CHOOSE TGT2",
+      target: "TGT2",
+      category: "447639009",
+    },
+    {
+      source: "10000001",
+      group: 1,
+      priority: 2,
+      rule: "OTHERWISE TRUE",
+      advice: "ALWAYS TGT3",
+      target: "TGT3",
+      category: "447637006",
+    },
+    {
+      source: "10000001",
+      group: 2,
+      priority: 1,
+      rule: "TRUE",
+      advice: "ALWAYS TGT4",
+      target: "TGT4",
+      category: "447637006",
+    },
   ],
 });
 
@@ -82,8 +106,23 @@ import { loadComplexMap, applyComplexMap } from "@cosyte/terminology";
 const map = loadComplexMap({
   format: "rows",
   rows: [
-    { source: "10000002", group: 1, priority: 1, rule: "IFA 248152002 | Female (finding) |", advice: "MAP IS CONTEXT DEPENDENT FOR GENDER", target: "TGT5", category: "447639009" },
-    { source: "10000002", group: 1, priority: 2, rule: "OTHERWISE TRUE", advice: "CANNOT BE CLASSIFIED WITHOUT GENDER", category: "447638001" },
+    {
+      source: "10000002",
+      group: 1,
+      priority: 1,
+      rule: "IFA 248152002 | Female (finding) |",
+      advice: "MAP IS CONTEXT DEPENDENT FOR GENDER",
+      target: "TGT5",
+      category: "447639009",
+    },
+    {
+      source: "10000002",
+      group: 1,
+      priority: 2,
+      rule: "OTHERWISE TRUE",
+      advice: "CANNOT BE CLASSIFIED WITHOUT GENDER",
+      category: "447638001",
+    },
   ],
 });
 
@@ -112,7 +151,16 @@ import { loadComplexMap, applyComplexMap } from "@cosyte/terminology";
 
 const map = loadComplexMap({
   format: "rows",
-  rows: [{ source: "10000004", group: 1, priority: 1, rule: "TRUE", advice: "NOT CLASSIFIABLE", category: "447638001" }],
+  rows: [
+    {
+      source: "10000004",
+      group: 1,
+      priority: 1,
+      rule: "TRUE",
+      advice: "NOT CLASSIFIABLE",
+      category: "447638001",
+    },
+  ],
 });
 
 const noMap = applyComplexMap(map, "10000004");

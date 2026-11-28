@@ -60,23 +60,14 @@
     "vendor/ucum/NOTICE.md",
     "TRADEMARKS.md"
   ],
-  "accountedTarballFiles": [
-    "dist",
-    "CHANGELOG.md"
-  ],
+  "accountedTarballFiles": ["dist", "CHANGELOG.md"],
   "sourceDocComments": {
     "enabled": true,
-    "paths": [
-      "src/*.ts",
-      "src/**/*.ts"
-    ]
+    "paths": ["src/*.ts", "src/**/*.ts"]
   },
   "sourceStringLiterals": {
     "enabled": true,
-    "paths": [
-      "src/*.ts",
-      "src/**/*.ts"
-    ]
+    "paths": ["src/*.ts", "src/**/*.ts"]
   },
   "extraRules": [
     {
@@ -133,9 +124,7 @@
         "Ratified in docs/adr/0001-identity-resolver.md",
         "Behaviour fixed by ADR 0018"
       ],
-      "negatives": [
-        "ADR is not a term type, and 0018 alone is a code"
-      ]
+      "negatives": ["ADR is not a term type, and 0018 alone is a code"]
     },
     "internal-repo-path": {
       "positives": [
