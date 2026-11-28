@@ -52,12 +52,13 @@
     "CCDA-R\\d(?:\\.\\d)?",
     "ASTM-E\\d+"
   ],
-  "$surface": "What a consumer reads: README.md, LICENSE, docs-content/ (docs.cosyte.com), and vendor/ucum/NOTICE.md, our prose that ships in the tarball. The rest of vendor/ is UCUM's verbatim text. CHANGELOG.md is where identifiers belong, and dist/ is built from src/, whose doc comments and string literals are scanned below.",
+  "$surface": "What a consumer reads: README.md, LICENSE, docs-content/ (docs.cosyte.com), and vendor/ucum/NOTICE.md and TRADEMARKS.md, our prose that ships in the tarball. The rest of vendor/ is UCUM's verbatim text. CHANGELOG.md is where identifiers belong, and dist/ is built from src/, whose doc comments and string literals are scanned below.",
   "surfacePaths": [
     "README.md",
     "LICENSE",
     "docs-content",
-    "vendor/ucum/NOTICE.md"
+    "vendor/ucum/NOTICE.md",
+    "TRADEMARKS.md"
   ],
   "accountedTarballFiles": [
     "dist",

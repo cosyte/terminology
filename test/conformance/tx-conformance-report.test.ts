@@ -33,7 +33,7 @@ describe("the committed conformance report", () => {
     expect(
       committed,
       "documentation/tx-conformance.md disagrees with a fresh run. Regenerate it with " +
-        "`pnpm run conformance:tx --write`; do not hand-edit it, and do not let the stale one " +
+        "`pnpm run conformance --write`; do not hand-edit it, and do not let the stale one " +
         "stand as the answer.",
     ).toBe(fresh);
   });
@@ -100,7 +100,7 @@ describe("the committed conformance report", () => {
   });
 
   it("says it is generated, so a hand-edit is not mistaken for the source of truth", () => {
-    expect(committed).toContain("pnpm run conformance:tx --write");
+    expect(committed).toContain("pnpm run conformance --write");
   });
 });
 

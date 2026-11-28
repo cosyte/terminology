@@ -12,7 +12,7 @@
  * @packageDocumentation
  */
 
-import { UCUM_ESSENCE_XML } from "./essence-data.generated.js";
+import { UCUM_ESSENCE_XML } from "../generated/ucum-essence-data.js";
 import type { UcumAtom, UcumEssence, UcumPrefix } from "./types.js";
 
 /** Read an XML attribute value (`name="value"`) from an element's opening tag. */
