@@ -1,7 +1,7 @@
 /**
- * Property-based + fuzz conformance for the Phase-2 load layer:
+ * Property-based + fuzz conformance for the load layer:
  *
- *   1. **Fuzz (roadmap §6, fuzz #1)**, the RRF, CSV, and fixed-width readers (arbitrary text) and the
+ *   1. **Fuzz**, the RRF, CSV, and fixed-width readers (arbitrary text) and the
  *      FHIR CodeSystem reader (arbitrary JSON) never crash, hang, or OOM on hostile input: they
  *      return a frozen `CodeSystem` (degrading bad rows to typed warnings) or throw a typed
  *      `TerminologyError`, never any other error.

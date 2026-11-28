@@ -8,10 +8,10 @@
  * everywhere passes, and always will. The base against head comparison on a pull request
  * (`bench/terminology.bench.mjs`) is the instrument for that.
  *
- * Each base phase is sized to take 10 ms or more on the fastest GitHub-hosted runner we have seen:
- * runs of these gates on that class measured one phase at 8 ms and, on another runner, 3.8 ms, and
- * the contract refuses a phase under 4 ms. The input count only lengthens a phase; it does not move
- * a ratio.
+ * Each base measurement is sized to take 10 ms or more on the fastest GitHub-hosted runner we have
+ * seen: runs of these gates on that class measured one at 8 ms and, on another runner, 3.8 ms, and
+ * the contract refuses a measurement under 4 ms. The input count only lengthens a measurement; it
+ * does not move a ratio.
  *
  * The queries (lookup, translate, membership) are not gated here: their cost should not grow with
  * the input at all, and the gate's floor reads a flat cost as a broken fixture. Their scaling with
@@ -123,13 +123,13 @@ const csvLoad = (text: string): CodeSystem =>
  * That is a memory finding the bench reading reports, not a complexity regression this gate exists
  * to catch.
  *
- * The reader that scans the text once is about three times faster, so the base phases hold more
- * input: 72 tables a pass on the count axis rather than 24, where a pass of 24 took about 16 ms on a
- * runner and its warmup alternated by more than 5% between passes that did and did not collect, so
- * it never settled; and 72 on the size axis rather than 12, where a pass of 18 took about 12 ms
- * and its warmup swung the same way. Both base passes now take about 50 ms. The size axis's
- * self-check reads each 800 row table a character at a time, so 72 of them take about four times
- * as long as 18 did (about 200 s on a runner): `vitest.perf.config.ts` allows for it.
+ * The reader that scans the text once is about three times faster, so the base measurements hold
+ * more input: 72 tables a pass on the count axis rather than 24, where a pass of 24 took about 16
+ * ms on a runner and its warmup alternated by more than 5% between passes that did and did not
+ * collect, so it never settled; and 72 on the size axis rather than 12, where a pass of 18 took
+ * about 12 ms and its warmup swung the same way. Both base passes now take about 50 ms. The size
+ * axis's self-check reads each 800 row table a character at a time, so 72 of them take about four
+ * times as long as 18 did (about 200 s on a runner): `vitest.perf.config.ts` allows for it.
  */
 const csvOptions: ScalingGateOptions<string, CodeSystem> = {
   name: "@cosyte/terminology loadCodeSystem, CSV",
@@ -164,9 +164,9 @@ const fhirOptions: ScalingGateOptions<FhirCodeSystemJson, CodeSystem> = {
 };
 
 /**
- * The loader reads a line in place now, several times faster, so the base phases hold more lines:
- * twice the files on the count axis, and on the size axis 96 files of 1,500 lines (it was 12 of
- * 3,000). At 24 files of 3,000 lines a size pass took about 25 ms on a runner and its warmup
+ * The loader reads a line in place now, several times faster, so the base measurements hold more
+ * lines: twice the files on the count axis, and on the size axis 96 files of 1,500 lines (it was 12
+ * of 3,000). At 24 files of 3,000 lines a size pass took about 25 ms on a runner and its warmup
  * swung by more than 5% with the collector, so it once never settled; a pass of 144,000 lines takes
  * about twice that. Halving each file while quadrupling the files keeps the self-check's quadratic
  * reading, which grows with the square of a file's lines, at the same total cost.

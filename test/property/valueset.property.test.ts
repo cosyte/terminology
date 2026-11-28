@@ -1,5 +1,5 @@
 /**
- * Property-based conformance for the Phase-3 ValueSet binding invariants (roadmap §4.4, §6):
+ * Property-based conformance for the ValueSet binding invariants:
  *
  *   1. **Never fabricate a member**: every code `expand` returns is one the value set actually
  *      selects (an explicit `concept`, or a code present in the loaded code system for an intensional

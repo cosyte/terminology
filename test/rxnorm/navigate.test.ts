@@ -2,7 +2,7 @@
  * Tests for RxNorm drug-graph navigation. Fixtures are **synthetic rows in the real RRF wire format**:
  * a small lisinopril graph (IN → SCDC → SCD → SBD, with BN + DF cross-links). No real RxNorm
  * content is bundled: the rows are assembled here, and only the public-domain RxNorm identifiers and
- * normalized names are reused (roadmap §5).
+ * normalized names are reused.
  *
  * **Every identifier below names the concept its comment says it names, and every edge below is one
  * RxNorm actually authors.** Both were checked against RxNav on 2026-07-28 (`/REST/rxcui/{id}/

@@ -54,7 +54,7 @@ jobs:
   # moves the callers to a newer one. Its release notes say what a caller adopting it must act on:
   # https://github.com/cosyte/.github/releases
   # The shared pipeline's optional PHI-scan step is switched on. `pnpm phi-scan` runs
-  # `cosyte-phi-scan` from @cosyte/script-utils (ST34): the cross-cutting SSN and email floor over
+  # `cosyte-phi-scan` from @cosyte/script-utils: the cross-cutting SSN and email floor over
   # the whole repository, with scripts/phi-allow-list.txt and scripts/phi-scan.exclude.
   #
   # `verify` runs on Linux, macOS, and Windows, each on Node 22, 24 and 26, with every step on each:

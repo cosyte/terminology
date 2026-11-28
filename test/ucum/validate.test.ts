@@ -27,7 +27,7 @@ describe("validateUcum", () => {
   });
 
   it("degrades deeply-nested / pathological input to a typed invalid, never a stack overflow", () => {
-    // Fuzz #2 (roadmap Phase 4): the grammar parser must never crash on hostile unit strings.
+    // Fuzz: the grammar parser must never crash on hostile unit strings.
     const bombs = [
       "(".repeat(50_000) + "m" + ")".repeat(50_000),
       "(".repeat(100_000),
