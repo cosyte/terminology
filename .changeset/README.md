@@ -17,11 +17,15 @@ Two shapes to avoid in a summary, both measured on real releases:
 - **Keep the opening sentence under the release-notes cap**, because it becomes the release bullet
   and the notes gate refuses rather than trims.
 
-Add a changeset for every meaningful change:
+A change to anything in the npm tarball gets a changeset: `src/`, `README.md`, or a `package.json`
+field npm shows. Create it with:
 
 ```bash
 pnpm changeset
 ```
+
+A change to `docs-content/`, tests, CI, or `scripts/` gets none, and an empty changeset
+(`changeset add --empty`) is never written: a release it starts publishes nothing.
 
 The package is on the 0.1 line. Below 1.0, every release is a **patch**, and a breaking or
 narrowing change is no exception: it ships as a patch whose changeset states the change and what a
