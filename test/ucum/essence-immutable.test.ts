@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { loadUcumEssence, parseUcum, reduce, ucumEqual } from "../../src/index.js";
-import { UCUM_ESSENCE_XML } from "../../src/ucum/essence-data.generated.js";
+import { UCUM_ESSENCE_XML } from "../../src/generated/ucum-essence-data.js";
 import { parseEssence } from "../../src/ucum/essence.js";
 
 /**

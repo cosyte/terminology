@@ -4095,7 +4095,7 @@ TERM_TYPES.SCDF; // => "Semantic Clinical Drug Form"
 
 ### VERSION
 
-> `const` **VERSION**: `string` = `"0.1.5"`
+> `const` **VERSION**: `string` = `"0.1.8"`
 
 Library version string, kept in lockstep with `package.json#version`.
 
@@ -5511,8 +5511,8 @@ dog && matchesFilter(dog, { property: "concept", op: "is-a", value: "p" }, build
 
 > **parseCsv**(`content`): `string`[][]
 
-Parse RFC-4180 CSV content into rows of fields (the `.rows` of parseCsvRows). Lenient: a
-stray mid-field quote is literal, so a malformed quote never silently swallows subsequent rows.
+Parse RFC-4180 CSV content into rows of fields. Lenient: a stray mid-field quote is literal, so a
+malformed quote never silently swallows subsequent rows.
 
 #### Parameters
 

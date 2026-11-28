@@ -5,6 +5,8 @@ import cosyte from "@cosyte/eslint-config";
 const files = ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "examples/**/*.ts", "*.config.ts"];
 
 export default [
+  // Written by `pnpm generate:ucum` and held byte for byte by its drift test, never by hand.
+  { ignores: ["src/generated/**"] },
   ...cosyte(import.meta.dirname, { files }),
   // An example is a program a reader runs, and printing what it did is its job.
   {

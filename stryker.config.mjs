@@ -7,14 +7,12 @@ import { DEFAULT_MUTATE, cosyteStryker } from "@cosyte/vitest-config/stryker";
 //   pnpm quality:mutation [--base origin/main]
 //
 // The shared list mutates every source file but tests, declarations, fixtures, `generated/`
-// folders and the barrels it finds by reading `src/`. One file is left out by name here:
-// `src/ucum/essence-data.generated.ts`, which `pnpm gen:ucum` writes from the vendored UCUM
-// essence. It is one module-level string constant, so its only mutant is static, which the shared
-// config ignores and no test could be traced to. What holds it is
-// `test/ucum/essence-data.generated.test.ts`, which compares it byte for byte with
-// `vendor/ucum/ucum-essence.xml`.
+// folders and the barrels it finds by reading `src/`. That leaves out
+// `src/generated/ucum-essence-data.ts`, which `pnpm generate:ucum` writes from the vendored UCUM
+// essence. What holds it is `test/ucum/essence-data.generated.test.ts`, which compares it byte for
+// byte with `vendor/ucum/ucum-essence.xml`.
 export default cosyteStryker({
-  mutate: [...DEFAULT_MUTATE, "!src/ucum/essence-data.generated.ts"],
+  mutate: DEFAULT_MUTATE,
   // The suite without the tests that read a clock, build the package or test the tooling (see
   // that file).
   vitestConfig: "vitest.mutation.config.ts",

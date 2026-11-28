@@ -80,7 +80,7 @@ pnpm quality:check      # the coverage just measured, against quality-floor.json
 pnpm mutate changed --base origin/main   # mutation testing of the files a change touched
 pnpm quality:mutation --base origin/main # its mutants in the changed lines, judged
 pnpm mutate:full        # every file; hours on one machine
-pnpm conformance:tx     # the terminology ecosystem run, with a printed summary
+pnpm conformance       # the terminology ecosystem run, with a printed summary
 pnpm phi-scan           # the PHI scan over the repository
 pnpm build && pnpm examples
 ```

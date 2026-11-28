@@ -463,16 +463,16 @@ function shapeViolation(text: string): string | undefined {
 /**
  * The header block of the archived half: from its heading down to its first entry section.
  *
- * The heading is located as a WHOLE LINE, not with `indexOf`. A changeset summary may quote
- * it (this slice's own does), and a quoted copy inside a release section sits above the real
+ * The heading is located as a WHOLE LINE, not with `indexOf`. A changeset summary may quote it (the
+ * one that added this test does), and a quoted copy inside a release section sits above the real
  * heading, so a substring search would slice a few characters out of generated output and the
- * preamble guard below would silently stop reading the preamble it exists to protect.
- * A whole-line match cannot collide: `getReleaseLine` prefixes the first line of every summary
- * with `- ` and indents every later line by two spaces, so no line a summary contributes below
- * its first can begin at column 0, and the generator's own column-0 lines are the version
- * heading, `### Patch Changes` and that bullet, none of which spell the archive heading.
- * `shapeViolation` asserts the count is one, so if that ever stops holding this fails loudly
- * instead of measuring the wrong block.
+ * preamble guard below would silently stop reading the preamble it exists to protect. A whole-line
+ * match cannot collide: `getReleaseLine` prefixes the first line of every summary with `- ` and
+ * indents every later line by two spaces, so no line a summary contributes below its first can
+ * begin at column 0, and the generator's own column-0 lines are the version heading, `### Patch
+ * Changes` and that bullet, none of which spell the archive heading. `shapeViolation` asserts the
+ * count is one, so if that ever stops holding this fails loudly instead of measuring the wrong
+ * block.
  */
 function archivePreamble(text: string): string {
   const lines = text.split("\n");
