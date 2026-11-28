@@ -84,12 +84,13 @@
  *     AND THE HONEST QUALIFIER, MEASURED HERE RATHER THAN INHERITED, BECAUSE IT IS
  *     WHERE THIS REPO DIVERGES FROM TWO OF ITS SIBLINGS. THIS repo's `version`
  *     script ends with `cosyte-process format`, whose globs (cosyte-process.config.json)
- *     take in `CHANGELOG.md` through `*.{json,md,yml}`, as a later link in the chain,
+ *     take in the whole tree, `CHANGELOG.md` included (`.prettierignore` does not list it),
+ *     as a later link in the chain,
  *     so with the pass off that second pass would repair the raw output and the
  *     Version PR would NOT open red. So the reason to leave the pass ON here is NOT
  *     "otherwise CI reds". It is that with the pass off, a canonical published
- *     changelog rests entirely on `CHANGELOG.md` staying inside that one glob list,
- *     which nothing else pins; and that with the pass on it costs nothing, because
+ *     changelog rests entirely on `CHANGELOG.md` staying inside that pass, which
+ *     nothing else pins; and that with the pass on it costs nothing, because
  *     the archive is byte identical either way. DO NOT RESYNC THIS
  *     VALUE BETWEEN REPOS. Derive it from the repo in front of you, and re-measure
  *     both arms if the `version` script changes.
@@ -515,14 +516,19 @@ describe("changelog generation is on", () => {
     expect(pkg.files ?? []).toContain("CHANGELOG.md");
   });
 
-  it("leaves the release's Prettier pass on, because this repo's markdown IS Prettier-managed", () => {
-    // The discriminator, derived from this repo rather than inherited from a sibling: there is
-    // no `.prettierignore` at all, and `format:check` globs root markdown, so `CHANGELOG.md` is
-    // inside this repo's own formatting gate. A repo whose `.prettierignore` lists `*.md` needs
-    // `"prettier": false` instead; the two behavioural cases below are what make that a
-    // measurement rather than a preference.
+  it("leaves the release's Prettier pass on, because this repo's markdown IS Prettier-managed", async () => {
+    // The discriminator, derived from this repo rather than inherited from a sibling:
+    // `format:check` runs Prettier over the whole tree, and Prettier's own ignore resolution
+    // (`.gitignore` and `.prettierignore`, the files it reads by default) does not leave
+    // `CHANGELOG.md` out, so it is inside this repo's own formatting gate. A repo whose
+    // `.prettierignore` lists `*.md` needs `"prettier": false` instead; the two behavioural
+    // cases below are what make that a measurement rather than a preference.
     expect(config.prettier).toBeUndefined();
-    expect(existsSync(join(REPO_ROOT, ".prettierignore"))).toBe(false);
+    expect(processFormatGlobs).toEqual(["."]);
+    const info = await prettier.getFileInfo(CHANGELOG_PATH, {
+      ignorePath: [join(REPO_ROOT, ".gitignore"), join(REPO_ROOT, ".prettierignore")],
+    });
+    expect(info.ignored).toBe(false);
     expect(pkg.scripts?.["format:check"] ?? "").toBe("cosyte-process format --check");
   });
 
@@ -848,7 +854,11 @@ describe("the shape that makes generated output land correctly", () => {
       await expect(formatCheckAccepts(repaired)).resolves.toBe(true);
       expect(archivedHistory(repaired)).toBe(archivedHistory(changelog));
       expect(pkg.scripts?.["version"] ?? "").toMatch(/&&\s*cosyte-process format$/);
-      expect(processFormatGlobs).toContain("*.{json,md,yml}");
+      expect(processFormatGlobs).toEqual(["."]);
+      const info = await prettier.getFileInfo(CHANGELOG_PATH, {
+        ignorePath: [join(REPO_ROOT, ".gitignore"), join(REPO_ROOT, ".prettierignore")],
+      });
+      expect(info.ignored).toBe(false);
     },
   );
 

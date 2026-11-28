@@ -12,16 +12,16 @@ description: "The code systems resolveSystem knows by name: each canonical URI, 
 accepts. URIs and mnemonics are matched in any letter case; an OID is accepted bare or with the
 `urn:oid:` prefix.
 
-| Name                    | Canonical URI                                 | OID                        | Mnemonics                      |
-| ----------------------- | --------------------------------------------- | -------------------------- | ------------------------------ |
-| LOINC                   | `http://loinc.org`                            | `2.16.840.1.113883.6.1`    | `LN`, `LOINC`                  |
-| SNOMED CT               | `http://snomed.info/sct`                      | `2.16.840.1.113883.6.96`   | `SCT`, `SNOMEDCT`, `SNOMED`    |
-| ICD-10-CM               | `http://hl7.org/fhir/sid/icd-10-cm`           | `2.16.840.1.113883.6.90`   | `I10C`, `ICD10CM`              |
-| RxNorm                  | `http://www.nlm.nih.gov/research/umls/rxnorm` | `2.16.840.1.113883.6.88`   | `RXNORM`                       |
-| UCUM                    | `http://unitsofmeasure.org`                   | `2.16.840.1.113883.6.8`    | `UCUM`                         |
-| CPT                     | `http://www.ama-assn.org/go/cpt`              | `2.16.840.1.113883.6.12`   | `C4`, `CPT`                    |
-| NDC                     | `http://hl7.org/fhir/sid/ndc`                 | `2.16.840.1.113883.6.69`   | `NDC`                          |
-| CVX (CDC Vaccine Codes) | `http://hl7.org/fhir/sid/cvx`                 | `2.16.840.1.113883.12.292` | `CVX`                          |
+| Name                    | Canonical URI                                 | OID                        | Mnemonics                   |
+| ----------------------- | --------------------------------------------- | -------------------------- | --------------------------- |
+| LOINC                   | `http://loinc.org`                            | `2.16.840.1.113883.6.1`    | `LN`, `LOINC`               |
+| SNOMED CT               | `http://snomed.info/sct`                      | `2.16.840.1.113883.6.96`   | `SCT`, `SNOMEDCT`, `SNOMED` |
+| ICD-10-CM               | `http://hl7.org/fhir/sid/icd-10-cm`           | `2.16.840.1.113883.6.90`   | `I10C`, `ICD10CM`           |
+| RxNorm                  | `http://www.nlm.nih.gov/research/umls/rxnorm` | `2.16.840.1.113883.6.88`   | `RXNORM`                    |
+| UCUM                    | `http://unitsofmeasure.org`                   | `2.16.840.1.113883.6.8`    | `UCUM`                      |
+| CPT                     | `http://www.ama-assn.org/go/cpt`              | `2.16.840.1.113883.6.12`   | `C4`, `CPT`                 |
+| NDC                     | `http://hl7.org/fhir/sid/ndc`                 | `2.16.840.1.113883.6.69`   | `NDC`                       |
+| CVX (CDC Vaccine Codes) | `http://hl7.org/fhir/sid/cvx`                 | `2.16.840.1.113883.12.292` | `CVX`                       |
 
 The URIs and OIDs come from the FHIR R4 terminology-systems registry and its ICD page. The HL7
 table 0396 mnemonics are `LN`, `SCT`, `I10C`, `RXNORM`, `UCUM`, `C4`, `NDC` and `CVX`; the others

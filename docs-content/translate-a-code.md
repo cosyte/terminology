@@ -64,7 +64,10 @@ const map = loadConceptMap({
   ],
 });
 
-const result = translate({ system: "http://example.org/fhir/CodeSystem/local-labs", code: "CREAT" }, map);
+const result = translate(
+  { system: "http://example.org/fhir/CodeSystem/local-labs", code: "CREAT" },
+  map,
+);
 result.unmapped; // => false
 if (!result.unmapped) {
   const match = result.matches[0];
@@ -157,7 +160,12 @@ const map = loadConceptMap({
     {
       source: "http://example.org/a",
       target: "http://example.org/b",
-      element: [{ code: "Q1", target: [{ code: "Z9", equivalence: "disjoint", comment: "Different analyte" }] }],
+      element: [
+        {
+          code: "Q1",
+          target: [{ code: "Z9", equivalence: "disjoint", comment: "Different analyte" }],
+        },
+      ],
     },
   ],
 });

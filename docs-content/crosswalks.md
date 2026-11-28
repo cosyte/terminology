@@ -20,13 +20,13 @@ ships them as two files: forward (ICD-9-CM to ICD-10-CM) and backward (ICD-10-CM
 **Every flag is kept.** Each GEM row has a five-digit flag field, and each digit is a statement by the
 steward:
 
-| Position | Flag        | Means                                                                       |
-| -------- | ----------- | --------------------------------------------------------------------------- |
-| 1        | approximate | the source and target are not identical in meaning (most rows)             |
+| Position | Flag        | Means                                                                        |
+| -------- | ----------- | ---------------------------------------------------------------------------- |
+| 1        | approximate | the source and target are not identical in meaning (most rows)               |
 | 2        | no map      | the source has no valid target (the target field is `NoDx` or `NoPCS`)       |
 | 3        | combination | the source needs more than one target code together                          |
 | 4        | scenario    | for a combination, which of the alternative ways of coding it this row is in |
-| 5        | choice list | for a combination, which slot of that scenario this row fills               |
+| 5        | choice list | for a combination, which slot of that scenario this row fills                |
 
 The resolver decodes them and returns them on every entry, with the raw field beside them.
 
@@ -71,12 +71,12 @@ undecided part is enough to stop.
 **The steward's words stay.** Each row's advice (`CONSIDER LATERALITY`, a manifestation-code note) is
 returned exactly as written, with its map category:
 
-| Category    | Means                                           |
-| ----------- | ----------------------------------------------- |
-| `447637006` | properly classified                             |
-| `447638001` | cannot be classified with the available data    |
-| `447639009` | context dependent                               |
-| `447640006` | ambiguous                                       |
+| Category    | Means                                        |
+| ----------- | -------------------------------------------- |
+| `447637006` | properly classified                          |
+| `447638001` | cannot be classified with the available data |
+| `447639009` | context dependent                            |
+| `447640006` | ambiguous                                    |
 
 A winning row in category `447638001`, or with no target, makes its group `no-map`. The engine acts
 on no other category: the rest are returned on the result for you to read, and a row resolves or

@@ -4,9 +4,7 @@
       "name": "simple-cases",
       "mode": "general",
       "description": "every case is out of the operation scope",
-      "setup": [
-        "cs.json"
-      ],
+      "setup": ["cs.json"],
       "tests": [
         {
           "name": "a-lookup",

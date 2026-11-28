@@ -1,0 +1,18 @@
+# Prettier formats the whole tree (`pnpm format`, `pnpm format:check`); .gitignore is read too.
+# Each entry below is left out on purpose, with its reason.
+
+# Third-party content kept byte for byte as its publisher released it.
+vendor/
+
+# Written by generators and compared byte for byte with what they write.
+docs-content/api/
+src/generated/
+documentation/tx-conformance.md
+
+# Written by pnpm.
+pnpm-lock.yaml
+
+# The shared workflows' tooling checkouts, present only inside a CI run.
+.cosyte-release-tooling/
+.cosyte-ci-tooling/
+.cosyte-mutation-tooling/

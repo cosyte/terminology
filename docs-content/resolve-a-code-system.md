@@ -16,7 +16,13 @@ value set or translate it, turn that name into the canonical URI your releases a
 ```ts runnable
 import { resolveSystem, isUnknownSystem } from "@cosyte/terminology";
 
-const names = ["2.16.840.1.113883.6.96", "urn:oid:2.16.840.1.113883.6.96", "SCT", "sct", " http://SNOMED.info/sct "];
+const names = [
+  "2.16.840.1.113883.6.96",
+  "urn:oid:2.16.840.1.113883.6.96",
+  "SCT",
+  "sct",
+  " http://SNOMED.info/sct ",
+];
 const urls = names.map((name) => {
   const system = resolveSystem(name);
   return isUnknownSystem(system) ? "unknown" : system.url;

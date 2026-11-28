@@ -56,7 +56,11 @@ a release that loaded with warnings is missing those rows.
 ```ts runnable
 import { loadCodeSystem, loadGems, loadRxNormGraph } from "@cosyte/terminology";
 
-const cs = loadCodeSystem({ format: "rrf", content: "A1|Alpha|\n|no code|\n", columns: { code: 0, display: 1 } });
+const cs = loadCodeSystem({
+  format: "rrf",
+  content: "A1|Alpha|\n|no code|\n",
+  columns: { code: 0, display: 1 },
+});
 cs.warnings; // => [{ code: "TERM_RRF_MALFORMED_ROW", line: 2, detail: "row is missing its code" }]
 
 const gems = loadGems({ direction: "10-to-9", content: "E119 25000\n" });
@@ -87,7 +91,10 @@ log the code and the position, not the whole result:
 ```ts runnable
 import { loadCodeSystem, lookup } from "@cosyte/terminology";
 
-const cs = loadCodeSystem({ format: "fhir", resource: { resourceType: "CodeSystem", concept: [] } });
+const cs = loadCodeSystem({
+  format: "fhir",
+  resource: { resourceType: "CodeSystem", concept: [] },
+});
 const outcome = lookup(cs, "A-CODE-FROM-A-PATIENT-RECORD");
 
 const logLine = outcome.found ? "found" : `lookup failed: ${outcome.code}`;

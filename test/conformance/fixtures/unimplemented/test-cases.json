@@ -4,11 +4,7 @@
       "name": "simple-cases",
       "mode": "general",
       "description": "the decline routes",
-      "setup": [
-        "cs.json",
-        "vs-all.json",
-        "vs-regex.json"
-      ],
+      "setup": ["cs.json", "vs-all.json", "vs-regex.json"],
       "tests": [
         {
           "name": "unsupported-parameter",
