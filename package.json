@@ -65,7 +65,8 @@
     "README.md",
     "LICENSE",
     "CHANGELOG.md",
-    "vendor/ucum/NOTICE.md"
+    "vendor/ucum/NOTICE.md",
+    "TRADEMARKS.md"
   ],
   "sideEffects": false,
   "publishConfig": {
@@ -76,8 +77,8 @@
   "scripts": {
     "build": "cosyte-process build",
     "changeset": "changeset",
-    "gen:ucum": "tsx scripts/generate-ucum-essence-data.ts",
-    "conformance:tx": "tsx scripts/tx-conformance.ts",
+    "generate:ucum": "tsx scripts/generate-ucum-essence-data.ts",
+    "conformance": "tsx scripts/tx-conformance.ts",
     "typecheck": "cosyte-process typecheck",
     "phi-scan": "cosyte-phi-scan",
     "check:no-internal-refs": "cosyte-internal-refs",

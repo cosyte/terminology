@@ -4,13 +4,13 @@ import { dirname, join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { UCUM_ESSENCE_XML } from "../../src/ucum/essence-data.generated.js";
+import { UCUM_ESSENCE_XML } from "../../src/generated/ucum-essence-data.js";
 
 /**
  * Drift guard: the embedded {@link UCUM_ESSENCE_XML} must be **byte-for-byte identical** to the
  * vendored `vendor/ucum/ucum-essence.xml`. The UCUM License forbids modifying the Work's content
  * (`vendor/ucum/NOTICE.md`); this test proves the generated module ships the table **verbatim**. If
- * it fails, re-run `pnpm gen:ucum` (after intentionally updating the vendored file): never hand-edit
+ * it fails, re-run `pnpm generate:ucum` (after intentionally updating the vendored file): never hand-edit
  * the generated module.
  */
 describe("UCUM essence-data (generated, verbatim)", () => {

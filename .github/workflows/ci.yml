@@ -39,7 +39,7 @@ jobs:
   # ALREADY RUNS (`test/conformance/tx-ecosystem.test.ts`, driven by the vendored snapshot under
   # `vendor/tx-ecosystem/`). It is deliberately NOT a job of its own, for the reason directly above:
   # a new job emits a new check-run context, the ruleset does not name it, and it would be required
-  # by nobody. `pnpm run conformance:tx` is the same measurement with a printed summary, for a human
+  # by nobody. `pnpm run conformance` is the same measurement with a printed summary, for a human
   # at a terminal; CI needs no separate step for it.
   #
   # Universal gates from the shared pipeline (typecheck, lint, format, test, coverage, build, attw,

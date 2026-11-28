@@ -24,7 +24,7 @@ Works from the UCUM tables or specification. Accordingly:
 
 - `ucum-essence.xml` is checked in **byte-for-byte as published** (version 2.2, revision-date
   2024-06-17). Do not edit it.
-- `src/ucum/essence-data.generated.ts` embeds this exact file **verbatim** as a string constant
+- `src/generated/ucum-essence-data.ts` embeds this exact file **verbatim** as a string constant
   (only the mechanical wrapping needed to make it a TypeScript string literal is added; the UCUM
   content itself is untouched). The engine parses that verbatim string at runtime to build its
   in-memory lookup table. The lookup table is an ephemeral transform used solely to *interact with*
