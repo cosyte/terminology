@@ -4,16 +4,17 @@
  *
  * **Conservative on load** (like {@link ../conceptmap/load.loadConceptMap}, unlike a lenient wire
  * parser): a value set *binds* whether a code is allowed in a clinical slot, so a structurally
- * unusable resource is a typed **fatal** ({@link FATAL_CODES.TERM_VALUESET_MALFORMED}) rather than a
- * silently partial value set that would admit *some* codes and quietly drop others. A `filter`
- * operator the engine does not implement is **not** fatal: the value set loads, and the gap surfaces
- * at expansion time as a {@link DIAGNOSTIC_CODES.TERM_VALUESET_CANNOT_EXPAND} diagnostic. Fault
- * messages are **value-free**: they name the resource *path* and the fault, never echo a code value.
+ * unusable resource is a typed **fatal** ({@link TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED})
+ * rather than a silently partial value set that would admit *some* codes and quietly drop others. A
+ * `filter` operator the engine does not implement is **not** fatal: the value set loads, and the gap
+ * surfaces at expansion time as a {@link DIAGNOSTIC_CODES.TERM_VALUESET_CANNOT_EXPAND} diagnostic.
+ * Fault messages are **value-free**: they name the resource *path* and the fault, never echo a code
+ * value.
  *
  * @packageDocumentation
  */
 
-import { FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
+import { TERMINOLOGY_FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { getArray, getBoolean, getNumber, getString, isJsonObject } from "../common/fhir-json.js";
 import { type Writable } from "../common/writable.js";
 import {
@@ -39,7 +40,10 @@ const UNCLOSED_EXTENSION = "http://hl7.org/fhir/StructureDefinition/valueset-unc
 
 /** Throw a value-free {@link TerminologyError} for a malformed ValueSet at `path`. */
 function malformed(path: string, fault: string): never {
-  throw new TerminologyError(FATAL_CODES.TERM_VALUESET_MALFORMED, `ValueSet ${path}: ${fault}`);
+  throw new TerminologyError(
+    TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED,
+    `ValueSet ${path}: ${fault}`,
+  );
 }
 
 /** Copy an optional string property onto `out[key]` only when present (no `undefined` keys). */
@@ -225,7 +229,7 @@ function loadExpansion(raw: unknown, path: string): ValueSetExpansion {
  * `expansion` (`contains`, with `total` and the `valueset-toocostly` / `valueset-unclosed`
  * extensions read into a derived `truncated` flag, the last of them also surfaced on its own
  * `unclosed` flag). The result is deep-frozen. Anything structurally unusable throws a
- * {@link TerminologyError} carrying {@link FATAL_CODES.TERM_VALUESET_MALFORMED}.
+ * {@link TerminologyError} carrying {@link TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED}.
  *
  * @param json - The untrusted resource (typically `JSON.parse` output, hence `unknown`).
  * @returns The immutable, validated {@link ValueSet}.

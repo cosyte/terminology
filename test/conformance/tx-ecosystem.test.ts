@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { FATAL_CODES, TerminologyError } from "../../src/index.js";
+import { TERMINOLOGY_FATAL_CODES, TerminologyError } from "../../src/index.js";
 import {
   classifyEngineFailure,
   DECLINE_REASONS,
@@ -97,7 +97,7 @@ describe("the vendored snapshot", () => {
   // engine actually declares.
   it("carries the engine's own code on every engine-refusal decline", () => {
     const known = new Set<string>([
-      ...Object.values(FATAL_CODES),
+      ...Object.values(TERMINOLOGY_FATAL_CODES),
       "TERM_VALUESET_CANNOT_EXPAND",
       "TERM_VALUESET_EXPANSION_TRUNCATED",
     ]);
@@ -190,7 +190,7 @@ describe("an engine failure that is not a typed refusal", () => {
 
   it("is a decline only when the engine raised its own typed code", () => {
     const outcome = classifyEngineFailure(
-      new TerminologyError(FATAL_CODES.TERM_VALUESET_MALFORMED, "structural fault"),
+      new TerminologyError(TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED, "structural fault"),
       "loadValueSet",
     );
     expect(outcome.kind).toBe("declined");

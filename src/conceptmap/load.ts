@@ -4,14 +4,14 @@
  *
  * **Conservative on load** (unlike a wire parser's lenient posture): a ConceptMap drives a clinical
  * translation, so a structurally unusable map is a typed **fatal**
- * ({@link FATAL_CODES.TERM_CONCEPTMAP_MALFORMED}), never a silently partial map that would translate
- * *some* codes and quietly drop others. Fault messages are **value-free**: they name the resource
- * *path* and the fault, never echo a code or display *value*.
+ * ({@link TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED}), never a silently partial map that
+ * would translate *some* codes and quietly drop others. Fault messages are **value-free**: they
+ * name the resource *path* and the fault, never echo a code or display *value*.
  *
  * @packageDocumentation
  */
 
-import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
+import { TerminologyError, TERMINOLOGY_FATAL_CODES } from "../common/diagnostics.js";
 import { getArray, getString, isJsonObject } from "../common/fhir-json.js";
 import { type Writable } from "../common/writable.js";
 import {
@@ -45,7 +45,10 @@ const INPUT_UNMAPPED_MODES: ReadonlySet<string> = new Set<UnmappedMode>([
 
 /** Throw a value-free {@link TerminologyError} for a malformed ConceptMap at `path`. */
 function malformed(path: string, fault: string): never {
-  throw new TerminologyError(FATAL_CODES.TERM_CONCEPTMAP_MALFORMED, `ConceptMap ${path}: ${fault}`);
+  throw new TerminologyError(
+    TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
+    `ConceptMap ${path}: ${fault}`,
+  );
 }
 
 /** Copy an optional string property onto `out[key]` only when present (no `undefined` keys). */
@@ -149,7 +152,7 @@ function loadGroup(raw: unknown, path: string): ConceptMapGroup {
  * Accepts the standard resource shape: a top-level object with `resourceType: "ConceptMap"` and an
  * optional `group[]`. `source[x]`/`target[x]` scopes are read from either the `Uri` or `Canonical`
  * variant. The result is deep-frozen. Anything structurally unusable throws a
- * {@link TerminologyError} carrying {@link FATAL_CODES.TERM_CONCEPTMAP_MALFORMED}.
+ * {@link TerminologyError} carrying {@link TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED}.
  *
  * @param json - The untrusted resource (typically `JSON.parse` output, hence `unknown`).
  * @returns The immutable, validated {@link ConceptMap}.

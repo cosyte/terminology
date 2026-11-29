@@ -24,14 +24,17 @@ A `TerminologyError` comes only from the calls that load a source (the `load...`
 all. Catch it and branch on `err.code`, never on the message:
 
 ```ts runnable
-import { FATAL_CODES, loadValueSet, TerminologyError } from "@cosyte/terminology";
+import { TERMINOLOGY_FATAL_CODES, loadValueSet, TerminologyError } from "@cosyte/terminology";
 
 function tryLoad(json: unknown): string {
   try {
     loadValueSet(json);
     return "loaded";
   } catch (err) {
-    if (err instanceof TerminologyError && err.code === FATAL_CODES.TERM_VALUESET_MALFORMED) {
+    if (
+      err instanceof TerminologyError &&
+      err.code === TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED
+    ) {
       return `refused: ${err.message}`;
     }
     throw err;
@@ -107,8 +110,9 @@ explains the rule.
 
 ## Reference
 
-- [`TerminologyError`](./api/README.md#terminologyerror), [`FATAL_CODES`](./api/README.md#fatal_codes)
-  and [`FatalCode`](./api/README.md#fatalcode)
+- [`TerminologyError`](./api/README.md#terminologyerror),
+  [`TERMINOLOGY_FATAL_CODES`](./api/README.md#terminology_fatal_codes) and
+  [`TerminologyFatalCode`](./api/README.md#terminologyfatalcode)
 - [`DIAGNOSTIC_CODES`](./api/README.md#diagnostic_codes) and
   [`DiagnosticCode`](./api/README.md#diagnosticcode)
 - [`LoadWarning`](./api/README.md#loadwarning), [`GemLoadWarning`](./api/README.md#gemloadwarning),

@@ -1,12 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { sortedCodeSet } from "@cosyte/test-utils";
 
-import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../../src/index.js";
+import {
+  DIAGNOSTIC_CODES,
+  FATAL_CODES,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+  type FatalCode,
+  type TerminologyFatalCode,
+} from "../../src/index.js";
 
 describe("diagnostic + fatal code registries", () => {
   it("every code is key === value (survives Object.values into a snapshot)", () => {
     for (const [k, v] of Object.entries(DIAGNOSTIC_CODES)) expect(k).toBe(v);
-    for (const [k, v] of Object.entries(FATAL_CODES)) expect(k).toBe(v);
+    for (const [k, v] of Object.entries(TERMINOLOGY_FATAL_CODES)) expect(k).toBe(v);
   });
 
   // The full stable code surface. A rename/removal/addition is a reviewable diff here: the
@@ -58,7 +65,7 @@ describe("diagnostic + fatal code registries", () => {
   });
 
   it("fatal-code surface is stable", () => {
-    expect(sortedCodeSet(FATAL_CODES)).toMatchInlineSnapshot(`
+    expect(sortedCodeSet(TERMINOLOGY_FATAL_CODES)).toMatchInlineSnapshot(`
       [
         "TERM_CODESYSTEM_MALFORMED",
         "TERM_CONCEPTMAP_MALFORMED",
@@ -70,9 +77,22 @@ describe("diagnostic + fatal code registries", () => {
   });
 });
 
+describe("deprecated fatal-code names", () => {
+  it("FATAL_CODES is the same object as TERMINOLOGY_FATAL_CODES", () => {
+    expect(FATAL_CODES).toBe(TERMINOLOGY_FATAL_CODES);
+  });
+
+  it("FatalCode is the same type as TerminologyFatalCode", () => {
+    expectTypeOf<FatalCode>().toEqualTypeOf<TerminologyFatalCode>();
+  });
+});
+
 describe("TerminologyError", () => {
   it("carries a stable fatal code and is a real Error / instanceof", () => {
-    const err = new TerminologyError(FATAL_CODES.TERM_CONCEPTMAP_MALFORMED, "group[0]: bad");
+    const err = new TerminologyError(
+      TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
+      "group[0]: bad",
+    );
     expect(err).toBeInstanceOf(TerminologyError);
     expect(err).toBeInstanceOf(Error);
     expect(err.code).toBe("TERM_CONCEPTMAP_MALFORMED");

@@ -22,7 +22,7 @@
  * @packageDocumentation
  */
 
-import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
+import { TerminologyError, TERMINOLOGY_FATAL_CODES } from "../common/diagnostics.js";
 import { frozenMap } from "../common/frozen-map.js";
 import { ownString } from "../common/own-string.js";
 import { type Writable } from "../common/writable.js";
@@ -417,7 +417,8 @@ const NOT_INVERTIBLE_UNKNOWN_DIRECTION =
   "GEM map cannot be inverted: load the reverse GEM file instead";
 
 /**
- * Refuse to invert a directional GEM map. **Always throws** {@link FATAL_CODES.TERM_MAP_NOT_INVERTIBLE}.
+ * Refuse to invert a directional GEM map. **Always throws**
+ * {@link TERMINOLOGY_FATAL_CODES.TERM_MAP_NOT_INVERTIBLE}.
  *
  * The never-invert invariant made explicit and discoverable: a forward GEM (9→10) is **not** the
  * inverse of the backward GEM (10→9): CMS ships them as separate artifacts and *"forward and
@@ -437,7 +438,7 @@ const NOT_INVERTIBLE_UNKNOWN_DIRECTION =
  */
 export function invertGem(map: GemMap): never {
   throw new TerminologyError(
-    FATAL_CODES.TERM_MAP_NOT_INVERTIBLE,
+    TERMINOLOGY_FATAL_CODES.TERM_MAP_NOT_INVERTIBLE,
     NOT_INVERTIBLE_MESSAGE.get(map.direction) ?? NOT_INVERTIBLE_UNKNOWN_DIRECTION,
   );
 }

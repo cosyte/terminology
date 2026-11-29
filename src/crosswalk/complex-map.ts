@@ -28,7 +28,7 @@
  */
 
 import { coding } from "../common/coding.js";
-import { TerminologyError, FATAL_CODES } from "../common/diagnostics.js";
+import { TerminologyError, TERMINOLOGY_FATAL_CODES } from "../common/diagnostics.js";
 import { frozenMap } from "../common/frozen-map.js";
 import { type Writable } from "../common/writable.js";
 import { ICD10CM_SYSTEM, MAP_CATEGORIES, SNOMEDCT_SYSTEM } from "./categories.js";
@@ -85,7 +85,7 @@ function parseRf2(content: string): {
   const lines = content.split(/\r?\n/);
   if (lines.length === 0 || lines[0] === undefined || lines[0].trim() === "") {
     throw new TerminologyError(
-      FATAL_CODES.TERM_CROSSWALK_MALFORMED,
+      TERMINOLOGY_FATAL_CODES.TERM_CROSSWALK_MALFORMED,
       "complex-map RF2: empty content (no header row)",
     );
   }
@@ -102,7 +102,7 @@ function parseRf2(content: string): {
   const iCat = col("mapCategoryId");
   if (iSource < 0 || iGroup < 0 || iPriority < 0) {
     throw new TerminologyError(
-      FATAL_CODES.TERM_CROSSWALK_MALFORMED,
+      TERMINOLOGY_FATAL_CODES.TERM_CROSSWALK_MALFORMED,
       "complex-map RF2: header is missing a required column (referencedComponentId/mapGroup/mapPriority)",
     );
   }
@@ -147,8 +147,8 @@ function parseRf2(content: string): {
  *
  * Liberal on load: a structurally unusable RF2 *row* is skipped and surfaced as a warning; only an
  * unusable *source* (empty content, header missing required columns) is a fatal
- * {@link FATAL_CODES.TERM_CROSSWALK_MALFORMED}. Ships **no** SNOMED CT release or refset: the rows
- * are the caller's, under their own licence.
+ * {@link TERMINOLOGY_FATAL_CODES.TERM_CROSSWALK_MALFORMED}. Ships **no** SNOMED CT release or
+ * refset: the rows are the caller's, under their own licence.
  *
  * @param input - Structured `rows`, or a raw RF2 extended-map refset `content`.
  * @returns The immutable {@link ComplexMap}.

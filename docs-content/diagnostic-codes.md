@@ -11,7 +11,7 @@ An outcome the engine cannot answer positively carries one of these codes; the o
 `resolveSystem`'s unknown result (see [`TERM_SYSTEM_UNRECOGNIZED`](#term_system_unrecognized)). The
 codes are part of the public contract: renaming or removing one is a breaking change. Branch on the
 code, never on a message. Each code is the same string as its key in `DIAGNOSTIC_CODES` or
-`FATAL_CODES`.
+`TERMINOLOGY_FATAL_CODES`.
 
 - **Diagnostic codes** are returned, never thrown: on a typed result, on a concept's status, on an
   expansion's diagnostics, or on a loaded model's `warnings`.
@@ -203,5 +203,6 @@ code, never on a message. Each code is the same string as its key in `DIAGNOSTIC
 
 - [`DIAGNOSTIC_CODES`](./api/README.md#diagnostic_codes) and
   [`DiagnosticCode`](./api/README.md#diagnosticcode)
-- [`FATAL_CODES`](./api/README.md#fatal_codes), [`FatalCode`](./api/README.md#fatalcode) and
+- [`TERMINOLOGY_FATAL_CODES`](./api/README.md#terminology_fatal_codes),
+  [`TerminologyFatalCode`](./api/README.md#terminologyfatalcode) and
   [`TerminologyError`](./api/README.md#terminologyerror)

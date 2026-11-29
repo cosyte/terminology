@@ -17,7 +17,11 @@
  * @packageDocumentation
  */
 
-import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
+import {
+  DIAGNOSTIC_CODES,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+} from "../common/diagnostics.js";
 import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
 import { type Concept, type LoadWarning, type Property, type RrfSource } from "./types.js";
@@ -55,7 +59,7 @@ function maxColumn(source: RrfSource): number {
     const entry: unknown = p;
     if (typeof entry !== "object" || entry === null) {
       throw new TerminologyError(
-        FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+        TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
         "RRF source: a configured property column is not an object",
       );
     }

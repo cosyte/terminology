@@ -15,7 +15,11 @@
  * @packageDocumentation
  */
 
-import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
+import {
+  DIAGNOSTIC_CODES,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+} from "../common/diagnostics.js";
 import { ownString } from "../common/own-string.js";
 import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
@@ -257,7 +261,10 @@ const MISSING_COLUMN_MESSAGE: Readonly<Record<CsvColumnRole, string>> = Object.f
 function requireHeader(header: readonly string[], name: string, role: CsvColumnRole): number {
   const idx = header.indexOf(name);
   if (idx < 0) {
-    throw new TerminologyError(FATAL_CODES.TERM_CODESYSTEM_MALFORMED, MISSING_COLUMN_MESSAGE[role]);
+    throw new TerminologyError(
+      TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+      MISSING_COLUMN_MESSAGE[role],
+    );
   }
   return idx;
 }
@@ -378,7 +385,7 @@ export function parseCsvSource(source: CsvSource): {
   const unterminatedQuote = scanCsv(content, sink);
   if (rowCount === 0) {
     throw new TerminologyError(
-      FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+      TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
       "CSV source: the file has no header row",
     );
   }

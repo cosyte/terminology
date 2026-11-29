@@ -261,12 +261,12 @@ export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[keyof typeof DIAGNOSTIC_C
  *
  * @example
  * ```ts
- * import { FATAL_CODES } from "@cosyte/terminology";
+ * import { TERMINOLOGY_FATAL_CODES } from "@cosyte/terminology";
  *
- * FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => "TERM_CONCEPTMAP_MALFORMED"
+ * TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => "TERM_CONCEPTMAP_MALFORMED"
  * ```
  */
-export const FATAL_CODES = {
+export const TERMINOLOGY_FATAL_CODES = {
   /**
    * A `ConceptMap` resource was structurally unusable: wrong `resourceType`, or a group/element
    * missing a required field. Thrown rather than silently loading a partial, misleading map.
@@ -303,13 +303,31 @@ export const FATAL_CODES = {
 } as const;
 
 /**
- * A value from {@link FATAL_CODES}: the type carried by a thrown {@link TerminologyError}.
+ * A value from {@link TERMINOLOGY_FATAL_CODES}: the type carried by a thrown
+ * {@link TerminologyError}.
  */
-export type FatalCode = (typeof FATAL_CODES)[keyof typeof FATAL_CODES];
+export type TerminologyFatalCode =
+  (typeof TERMINOLOGY_FATAL_CODES)[keyof typeof TERMINOLOGY_FATAL_CODES];
 
 /**
- * The engine's typed error. Carries a stable {@link FatalCode} so callers branch on `err.code`
- * without string-matching the message. Thrown only for {@link FATAL_CODES} conditions.
+ * The former name of {@link TERMINOLOGY_FATAL_CODES}: the same object, kept for one minor release
+ * so a caller can move at their own pace.
+ *
+ * @deprecated Use {@link TERMINOLOGY_FATAL_CODES}. This name is removed in the next minor release.
+ */
+export const FATAL_CODES = TERMINOLOGY_FATAL_CODES;
+
+/**
+ * The former name of {@link TerminologyFatalCode}: the same type, kept for one minor release.
+ *
+ * @deprecated Use {@link TerminologyFatalCode}. This name is removed in the next minor release.
+ */
+export type FatalCode = TerminologyFatalCode;
+
+/**
+ * The engine's typed error. Carries a stable {@link TerminologyFatalCode} so callers branch on
+ * `err.code` without string-matching the message. Thrown only for {@link TERMINOLOGY_FATAL_CODES}
+ * conditions.
  *
  * The `message` is **value-free**: it names the structural fault (a resource path, a missing field,
  * the *role* of a configured column) and never echoes an input value, so it is safe to log, and
@@ -318,27 +336,28 @@ export type FatalCode = (typeof FATAL_CODES)[keyof typeof FATAL_CODES];
  *
  * @example
  * ```ts
- * import { loadConceptMap, TerminologyError, FATAL_CODES } from "@cosyte/terminology";
+ * import { loadConceptMap, TerminologyError, TERMINOLOGY_FATAL_CODES } from "@cosyte/terminology";
  *
  * try {
  *   loadConceptMap({ resourceType: "Patient" });
  * } catch (err) {
- *   (err as TerminologyError).code === FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => true
+ *   const code = (err as TerminologyError).code;
+ *   code === TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => true
  * }
  * ```
  */
 export class TerminologyError extends Error {
   /** The stable fatal code. Branch on this, not on {@link message}. */
-  public readonly code: FatalCode;
+  public readonly code: TerminologyFatalCode;
 
   /**
-   * @param code - The stable {@link FatalCode} describing the fault.
+   * @param code - The stable {@link TerminologyFatalCode} describing the fault.
    * @param message - A **value-free** structural description (path + fault; never an input value).
    *   Every piece of it must be engine-owned: a literal, a frozen-table entry, or a locus this
    *   package built. This string reaches `err.stack`, so interpolating a caller-supplied or
    *   document-derived value into it is how a diagnostic becomes a leak.
    */
-  public constructor(code: FatalCode, message: string) {
+  public constructor(code: TerminologyFatalCode, message: string) {
     super(message);
     this.name = "TerminologyError";
     this.code = code;

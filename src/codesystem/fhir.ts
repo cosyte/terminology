@@ -17,7 +17,11 @@
  * @packageDocumentation
  */
 
-import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
+import {
+  DIAGNOSTIC_CODES,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+} from "../common/diagnostics.js";
 import { getArray, getBoolean, getNumber, getString, isJsonObject } from "../common/fhir-json.js";
 import { type Writable } from "../common/writable.js";
 import { makeStatus } from "./status.js";
@@ -161,7 +165,7 @@ export function parseFhirCodeSystem(source: FhirCodeSystemSource): {
   const resource = source.resource;
   if (!isJsonObject(resource) || getString(resource, "resourceType") !== "CodeSystem") {
     throw new TerminologyError(
-      FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+      TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
       "FHIR source: resource is not a CodeSystem (wrong or missing resourceType)",
     );
   }
