@@ -64,7 +64,7 @@
  *   Advice / Category against caller-supplied {@link PatientContext}; a rule needing context the
  *   caller lacks is a typed {@link ComplexMapContextRequired}, never a guessed branch.
  * - {@link invertGem}: the never-invert refusal made a first-class, thrown contract
- *   ({@link FATAL_CODES.TERM_MAP_NOT_INVERTIBLE}).
+ *   ({@link TERMINOLOGY_FATAL_CODES.TERM_MAP_NOT_INVERTIBLE}).
  *
  * **The RxNorm drug relationship graph**: ingredient / brand / clinical-drug / dose-form
  * navigation over a **caller-supplied** RxNorm RRF release:
@@ -141,9 +141,12 @@ export { coding, codeableConcept, type Coding, type CodeableConcept } from "./co
 // ── Diagnostics (value-free stable codes + typed error) ──────────────────────────────────────
 export {
   DIAGNOSTIC_CODES,
-  FATAL_CODES,
+  TERMINOLOGY_FATAL_CODES,
   TerminologyError,
   type DiagnosticCode,
+  type TerminologyFatalCode,
+  // Deprecated aliases of the two names above, removed in the next minor release.
+  FATAL_CODES,
   type FatalCode,
 } from "./common/diagnostics.js";
 

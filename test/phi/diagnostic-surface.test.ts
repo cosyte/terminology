@@ -71,7 +71,7 @@ import {
   applyGem,
   DIAGNOSTIC_CODES,
   expand,
-  FATAL_CODES,
+  TERMINOLOGY_FATAL_CODES,
   invertGem,
   loadComplexMap,
   loadConceptMap,
@@ -354,7 +354,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           columns: csvColumns({ code: m }),
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
   {
     name: "CsvSource.columns.display (caller-supplied column name)",
@@ -366,7 +366,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           columns: csvColumns({ display: m }),
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
   {
     name: "CsvSource.columns.status (caller-supplied column name)",
@@ -378,7 +378,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           columns: csvColumns({ status: m }),
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
   {
     name: "CsvSource.columns.properties[0] (caller-supplied column name)",
@@ -390,7 +390,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           columns: { ...csvColumns({}), properties: [m] },
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
   // ── RFC-4180 CSV reader: the document ────────────────────────────────────────────────────────
   {
@@ -490,7 +490,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           },
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
 
   // ── RRF (pipe-delimited RxNorm/UMLS) reader ──────────────────────────────────────────────────
@@ -535,7 +535,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           },
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
 
   // ── FHIR CodeSystem reader ───────────────────────────────────────────────────────────────────
@@ -543,7 +543,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
     name: "FhirCodeSystemSource.resource.resourceType (document-derived)",
     plant: (m) =>
       probe(() => parseFhirCodeSystem({ format: "fhir", resource: { resourceType: m } })),
-    expectCode: FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
   },
   {
     name: "CodeSystem.url (document-derived)",
@@ -661,7 +661,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
   {
     name: "ConceptMap.resourceType (document-derived)",
     plant: (m) => probe(() => loadConceptMap({ resourceType: m })),
-    expectCode: FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
   },
   {
     name: "ConceptMap.group[].element[].target[].equivalence (document-derived)",
@@ -672,7 +672,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           group: [{ element: [{ code: "male", target: [{ code: "M", equivalence: m }] }] }],
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
   },
   {
     name: "ConceptMap.group[].unmapped.mode (document-derived)",
@@ -683,14 +683,14 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
           group: [{ element: [], unmapped: { mode: m } }],
         }),
       ),
-    expectCode: FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED,
   },
 
   // ── ValueSet loader + $expand ────────────────────────────────────────────────────────────────
   {
     name: "ValueSet.resourceType (document-derived)",
     plant: (m) => probe(() => loadValueSet({ resourceType: m })),
-    expectCode: FATAL_CODES.TERM_VALUESET_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_VALUESET_MALFORMED,
   },
   {
     name: "ValueSet.compose.include[].system, code system not supplied (document-derived)",
@@ -1195,7 +1195,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
       probe(() =>
         invertGem(loadGems({ direction: m as GemDirection, content: "0010 A000 00000\n" })),
       ),
-    expectCode: FATAL_CODES.TERM_MAP_NOT_INVERTIBLE,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_MAP_NOT_INVERTIBLE,
   },
 
   // ── SNOMED CT → ICD-10-CM complex map ────────────────────────────────────────────────────────
@@ -1208,7 +1208,7 @@ const slots: readonly DiagnosticSlot<Probe>[] = [
   {
     name: "ComplexMap RF2 header cell (document-derived)",
     plant: (m) => probe(() => loadComplexMap({ format: "rf2", content: `id\t${m}\n` })),
-    expectCode: FATAL_CODES.TERM_CROSSWALK_MALFORMED,
+    expectCode: TERMINOLOGY_FATAL_CODES.TERM_CROSSWALK_MALFORMED,
   },
   {
     name: "ComplexMap RF2 mapAdvice (document-derived)",
@@ -1391,6 +1391,6 @@ describe("PHI: the payload boundary is exactly the caller's own query", () => {
       thrown = err;
     }
     expect(thrown).toBeInstanceOf(TerminologyError);
-    expect((thrown as TerminologyError).code).toBe(FATAL_CODES.TERM_MAP_NOT_INVERTIBLE);
+    expect((thrown as TerminologyError).code).toBe(TERMINOLOGY_FATAL_CODES.TERM_MAP_NOT_INVERTIBLE);
   });
 });

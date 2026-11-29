@@ -65,7 +65,7 @@ published, directional reference maps:
   Advice / Category against caller-supplied [PatientContext](#patientcontext); a rule needing context the
   caller lacks is a typed [ComplexMapContextRequired](#complexmapcontextrequired), never a guessed branch.
 - [invertGem](#invertgem): the never-invert refusal made a first-class, thrown contract
-  ([FATAL\_CODES.TERM\_MAP\_NOT\_INVERTIBLE](#term_map_not_invertible)).
+  ([TERMINOLOGY\_FATAL\_CODES.TERM\_MAP\_NOT\_INVERTIBLE](#term_map_not_invertible-1)).
 
 **The RxNorm drug relationship graph**: ingredient / brand / clinical-drug / dose-form
 navigation over a **caller-supplied** RxNorm RRF release:
@@ -121,8 +121,9 @@ to you.
 
 ### TerminologyError
 
-The engine's typed error. Carries a stable [FatalCode](#fatalcode) so callers branch on `err.code`
-without string-matching the message. Thrown only for [FATAL\_CODES](#fatal_codes) conditions.
+The engine's typed error. Carries a stable [TerminologyFatalCode](#terminologyfatalcode) so callers branch on
+`err.code` without string-matching the message. Thrown only for [TERMINOLOGY\_FATAL\_CODES](#terminology_fatal_codes)
+conditions.
 
 The `message` is **value-free**: it names the structural fault (a resource path, a missing field,
 the *role* of a configured column) and never echoes an input value, so it is safe to log, and
@@ -132,12 +133,13 @@ this module's docblock above.
 #### Example
 
 ```ts
-import { loadConceptMap, TerminologyError, FATAL_CODES } from "@cosyte/terminology";
+import { loadConceptMap, TerminologyError, TERMINOLOGY_FATAL_CODES } from "@cosyte/terminology";
 
 try {
   loadConceptMap({ resourceType: "Patient" });
 } catch (err) {
-  (err as TerminologyError).code === FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => true
+  const code = (err as TerminologyError).code;
+  code === TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => true
 }
 ```
 
@@ -155,9 +157,9 @@ try {
 
 ###### code
 
-[`FatalCode`](#fatalcode)
+[`TerminologyFatalCode`](#terminologyfatalcode)
 
-The stable [FatalCode](#fatalcode) describing the fault.
+The stable [TerminologyFatalCode](#terminologyfatalcode) describing the fault.
 
 ###### message
 
@@ -180,7 +182,7 @@ A **value-free** structural description (path + fault; never an input value).
 
 ##### code
 
-> `readonly` **code**: [`FatalCode`](#fatalcode)
+> `readonly` **code**: [`TerminologyFatalCode`](#terminologyfatalcode)
 
 The stable fatal code. Branch on this, not on message.
 
@@ -3184,11 +3186,15 @@ A value from [DIAGNOSTIC\_CODES](#diagnostic_codes): the type consumers narrow a
 
 ***
 
-### FatalCode
+### ~~FatalCode~~
 
-> **FatalCode** = *typeof* [`FATAL_CODES`](#fatal_codes)\[keyof *typeof* [`FATAL_CODES`](#fatal_codes)\]
+> **FatalCode** = [`TerminologyFatalCode`](#terminologyfatalcode)
 
-A value from [FATAL\_CODES](#fatal_codes): the type carried by a thrown [TerminologyError](#terminologyerror).
+The former name of [TerminologyFatalCode](#terminologyfatalcode): the same type, kept for one minor release.
+
+#### Deprecated
+
+Use [TerminologyFatalCode](#terminologyfatalcode). This name is removed in the next minor release.
 
 ***
 
@@ -3344,6 +3350,15 @@ A mapper from a raw steward status token to a normalized [ConceptActivity](#conc
 #### Returns
 
 [`ConceptActivity`](#conceptactivity)
+
+***
+
+### TerminologyFatalCode
+
+> **TerminologyFatalCode** = *typeof* [`TERMINOLOGY_FATAL_CODES`](#terminology_fatal_codes)\[keyof *typeof* [`TERMINOLOGY_FATAL_CODES`](#terminology_fatal_codes)\]
+
+A value from [TERMINOLOGY\_FATAL\_CODES](#terminology_fatal_codes): the type carried by a thrown
+[TerminologyError](#terminologyerror).
 
 ***
 
@@ -3715,16 +3730,16 @@ DIAGNOSTIC_CODES.TERM_TRANSLATE_UNMAPPED; // => "TERM_TRANSLATE_UNMAPPED"
 
 ***
 
-### FATAL\_CODES
+### ~~FATAL\_CODES~~
 
-> `const` **FATAL\_CODES**: `object`
+> `const` **FATAL\_CODES**: `object` = `TERMINOLOGY_FATAL_CODES`
 
-Stable **fatal codes**: thrown (as a [TerminologyError](#terminologyerror)) when input cannot be loaded into
-a usable model at all. Always thrown, never swallowed. `key === value`, part of the contract.
+The former name of [TERMINOLOGY\_FATAL\_CODES](#terminology_fatal_codes): the same object, kept for one minor release
+so a caller can move at their own pace.
 
 #### Type Declaration
 
-##### TERM\_CODESYSTEM\_MALFORMED
+##### ~~TERM\_CODESYSTEM\_MALFORMED~~
 
 > `readonly` **TERM\_CODESYSTEM\_MALFORMED**: `"TERM_CODESYSTEM_MALFORMED"` = `"TERM_CODESYSTEM_MALFORMED"`
 
@@ -3733,14 +3748,14 @@ or a delimited source whose configured code/display column is absent from the he
 rather than silently loading an empty or mis-keyed release. (Malformed individual **rows** are
 skipped-and-surfaced load warnings, not fatals: only an unusable *source* is fatal.)
 
-##### TERM\_CONCEPTMAP\_MALFORMED
+##### ~~TERM\_CONCEPTMAP\_MALFORMED~~
 
 > `readonly` **TERM\_CONCEPTMAP\_MALFORMED**: `"TERM_CONCEPTMAP_MALFORMED"` = `"TERM_CONCEPTMAP_MALFORMED"`
 
 A `ConceptMap` resource was structurally unusable: wrong `resourceType`, or a group/element
 missing a required field. Thrown rather than silently loading a partial, misleading map.
 
-##### TERM\_CROSSWALK\_MALFORMED
+##### ~~TERM\_CROSSWALK\_MALFORMED~~
 
 > `readonly` **TERM\_CROSSWALK\_MALFORMED**: `"TERM_CROSSWALK_MALFORMED"` = `"TERM_CROSSWALK_MALFORMED"`
 
@@ -3748,7 +3763,7 @@ A crosswalk map *source* was structurally unusable: e.g. a SNOMED complex-map RF
 empty content or a header missing a required column. Thrown rather than silently loading an empty
 or mis-keyed map. (Malformed individual **rows** are skipped-and-surfaced warnings, not fatals.)
 
-##### TERM\_MAP\_NOT\_INVERTIBLE
+##### ~~TERM\_MAP\_NOT\_INVERTIBLE~~
 
 > `readonly` **TERM\_MAP\_NOT\_INVERTIBLE**: `"TERM_MAP_NOT_INVERTIBLE"` = `"TERM_MAP_NOT_INVERTIBLE"`
 
@@ -3757,7 +3772,7 @@ the SNOMED→ICD-10-CM map are authoritative in **one direction only**; a forwar
 inverse of the backward map. Thrown by [invertGem](#invertgem) so the
 never-invert refusal is a first-class, discoverable contract rather than a silent absence.
 
-##### TERM\_VALUESET\_MALFORMED
+##### ~~TERM\_VALUESET\_MALFORMED~~
 
 > `readonly` **TERM\_VALUESET\_MALFORMED**: `"TERM_VALUESET_MALFORMED"` = `"TERM_VALUESET_MALFORMED"`
 
@@ -3767,13 +3782,9 @@ is corrupt. Thrown rather than silently loading a partial value set that would b
 and quietly drop others. (A `filter` operator the engine does not implement is **not** fatal; it
 is the surfaced `TERM_VALUESET_CANNOT_EXPAND` diagnostic at expansion time.)
 
-#### Example
+#### Deprecated
 
-```ts
-import { FATAL_CODES } from "@cosyte/terminology";
-
-FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => "TERM_CONCEPTMAP_MALFORMED"
-```
+Use [TERMINOLOGY\_FATAL\_CODES](#terminology_fatal_codes). This name is removed in the next minor release.
 
 ***
 
@@ -4089,6 +4100,68 @@ import { TERM_TYPES } from "@cosyte/terminology";
 
 TERM_TYPES.SCD; // => "Semantic Clinical Drug"
 TERM_TYPES.SCDF; // => "Semantic Clinical Drug Form"
+```
+
+***
+
+### TERMINOLOGY\_FATAL\_CODES
+
+> `const` **TERMINOLOGY\_FATAL\_CODES**: `object`
+
+Stable **fatal codes**: thrown (as a [TerminologyError](#terminologyerror)) when input cannot be loaded into
+a usable model at all. Always thrown, never swallowed. `key === value`, part of the contract.
+
+#### Type Declaration
+
+##### TERM\_CODESYSTEM\_MALFORMED
+
+> `readonly` **TERM\_CODESYSTEM\_MALFORMED**: `"TERM_CODESYSTEM_MALFORMED"` = `"TERM_CODESYSTEM_MALFORMED"`
+
+A CodeSystem *source* was structurally unusable: a FHIR resource with the wrong `resourceType`,
+or a delimited source whose configured code/display column is absent from the header. Thrown
+rather than silently loading an empty or mis-keyed release. (Malformed individual **rows** are
+skipped-and-surfaced load warnings, not fatals: only an unusable *source* is fatal.)
+
+##### TERM\_CONCEPTMAP\_MALFORMED
+
+> `readonly` **TERM\_CONCEPTMAP\_MALFORMED**: `"TERM_CONCEPTMAP_MALFORMED"` = `"TERM_CONCEPTMAP_MALFORMED"`
+
+A `ConceptMap` resource was structurally unusable: wrong `resourceType`, or a group/element
+missing a required field. Thrown rather than silently loading a partial, misleading map.
+
+##### TERM\_CROSSWALK\_MALFORMED
+
+> `readonly` **TERM\_CROSSWALK\_MALFORMED**: `"TERM_CROSSWALK_MALFORMED"` = `"TERM_CROSSWALK_MALFORMED"`
+
+A crosswalk map *source* was structurally unusable: e.g. a SNOMED complex-map RF2 refset with
+empty content or a header missing a required column. Thrown rather than silently loading an empty
+or mis-keyed map. (Malformed individual **rows** are skipped-and-surfaced warnings, not fatals.)
+
+##### TERM\_MAP\_NOT\_INVERTIBLE
+
+> `readonly` **TERM\_MAP\_NOT\_INVERTIBLE**: `"TERM_MAP_NOT_INVERTIBLE"` = `"TERM_MAP_NOT_INVERTIBLE"`
+
+An **inversion** of a directional crosswalk was requested: a forbidden operation. The GEMs and
+the SNOMED→ICD-10-CM map are authoritative in **one direction only**; a forward map is not the
+inverse of the backward map. Thrown by [invertGem](#invertgem) so the
+never-invert refusal is a first-class, discoverable contract rather than a silent absence.
+
+##### TERM\_VALUESET\_MALFORMED
+
+> `readonly` **TERM\_VALUESET\_MALFORMED**: `"TERM_VALUESET_MALFORMED"` = `"TERM_VALUESET_MALFORMED"`
+
+A `ValueSet` resource was structurally unusable: wrong `resourceType`, or a `compose`/`expansion`
+whose required shape (an `include` that is not an object, a `contains` entry missing its `code`)
+is corrupt. Thrown rather than silently loading a partial value set that would bind *some* codes
+and quietly drop others. (A `filter` operator the engine does not implement is **not** fatal; it
+is the surfaced `TERM_VALUESET_CANNOT_EXPAND` diagnostic at expansion time.)
+
+#### Example
+
+```ts
+import { TERMINOLOGY_FATAL_CODES } from "@cosyte/terminology";
+
+TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => "TERM_CONCEPTMAP_MALFORMED"
 ```
 
 ***
@@ -4876,7 +4949,8 @@ ingredientsOf(g, "2").found; // => true
 
 > **invertGem**(`map`): `never`
 
-Refuse to invert a directional GEM map. **Always throws** [FATAL\_CODES.TERM\_MAP\_NOT\_INVERTIBLE](#term_map_not_invertible).
+Refuse to invert a directional GEM map. **Always throws**
+[TERMINOLOGY\_FATAL\_CODES.TERM\_MAP\_NOT\_INVERTIBLE](#term_map_not_invertible-1).
 
 The never-invert invariant made explicit and discoverable: a forward GEM (9→10) is **not** the
 inverse of the backward GEM (10→9): CMS ships them as separate artifacts and *"forward and
@@ -5116,8 +5190,8 @@ immutable [ComplexMap](#complexmap), keyed by source concept and ordered by (gro
 
 Liberal on load: a structurally unusable RF2 *row* is skipped and surfaced as a warning; only an
 unusable *source* (empty content, header missing required columns) is a fatal
-[FATAL\_CODES.TERM\_CROSSWALK\_MALFORMED](#term_crosswalk_malformed). Ships **no** SNOMED CT release or refset: the rows
-are the caller's, under their own licence.
+[TERMINOLOGY\_FATAL\_CODES.TERM\_CROSSWALK\_MALFORMED](#term_crosswalk_malformed-1). Ships **no** SNOMED CT release or
+refset: the rows are the caller's, under their own licence.
 
 #### Parameters
 
@@ -5162,7 +5236,7 @@ Load an untrusted FHIR R4 `ConceptMap` JSON value into an immutable [ConceptMap]
 Accepts the standard resource shape: a top-level object with `resourceType: "ConceptMap"` and an
 optional `group[]`. `source[x]`/`target[x]` scopes are read from either the `Uri` or `Canonical`
 variant. The result is deep-frozen. Anything structurally unusable throws a
-[TerminologyError](#terminologyerror) carrying [FATAL\_CODES.TERM\_CONCEPTMAP\_MALFORMED](#term_conceptmap_malformed).
+[TerminologyError](#terminologyerror) carrying [TERMINOLOGY\_FATAL\_CODES.TERM\_CONCEPTMAP\_MALFORMED](#term_conceptmap_malformed-1).
 
 #### Parameters
 
@@ -5331,7 +5405,7 @@ declaration that decides whether non-active codes belong to the membership) and/
 `expansion` (`contains`, with `total` and the `valueset-toocostly` / `valueset-unclosed`
 extensions read into a derived `truncated` flag, the last of them also surfaced on its own
 `unclosed` flag). The result is deep-frozen. Anything structurally unusable throws a
-[TerminologyError](#terminologyerror) carrying [FATAL\_CODES.TERM\_VALUESET\_MALFORMED](#term_valueset_malformed).
+[TerminologyError](#terminologyerror) carrying [TERMINOLOGY\_FATAL\_CODES.TERM\_VALUESET\_MALFORMED](#term_valueset_malformed-1).
 
 #### Parameters
 

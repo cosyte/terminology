@@ -136,6 +136,20 @@ describe("loadConceptMap(): malformed throws TERM_CONCEPTMAP_MALFORMED", () => {
       group: [{ element: [], unmapped: "x" }],
     }));
 
+  it("names the path and the fault in the message, whole", () => {
+    const messageOf = (json: unknown): string => {
+      try {
+        loadConceptMap(json);
+      } catch (err) {
+        return (err as TerminologyError).message;
+      }
+      throw new Error("expected loadConceptMap to throw");
+    };
+    expect(messageOf({ resourceType: "ConceptMap", group: ["x"] })).toBe(
+      "ConceptMap group[0]: group is not an object",
+    );
+  });
+
   it("never echoes an input value in the fault message (value-free)", () => {
     try {
       loadConceptMap({

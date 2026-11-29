@@ -18,7 +18,11 @@
  * @packageDocumentation
  */
 
-import { DIAGNOSTIC_CODES, FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
+import {
+  DIAGNOSTIC_CODES,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+} from "../common/diagnostics.js";
 import { type Writable } from "../common/writable.js";
 import { defaultStatusMapper, makeStatus } from "./status.js";
 import {
@@ -84,7 +88,7 @@ function requirePropertyFields(fields: FixedWidthFieldMap): void {
     const entry: unknown = p;
     if (typeof entry !== "object" || entry === null) {
       throw new TerminologyError(
-        FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
+        TERMINOLOGY_FATAL_CODES.TERM_CODESYSTEM_MALFORMED,
         "fixed-width source: a configured property field is not an object",
       );
     }

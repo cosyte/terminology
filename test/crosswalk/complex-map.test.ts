@@ -364,6 +364,9 @@ describe("loadComplexMap (RF2)", () => {
       loadComplexMap({ format: "rf2", content: "" });
     } catch (err) {
       expect((err as TerminologyError).code).toBe("TERM_CROSSWALK_MALFORMED");
+      expect((err as TerminologyError).message).toBe(
+        "complex-map RF2: empty content (no header row)",
+      );
     }
   });
 

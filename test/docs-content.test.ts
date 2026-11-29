@@ -9,7 +9,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { docSnippetSuite } from "@cosyte/vitest-config/snippets";
 
 import * as api from "../src/index.js";
-import { DIAGNOSTIC_CODES, FATAL_CODES, SYSTEM_IDENTITIES } from "../src/index.js";
+import { DIAGNOSTIC_CODES, TERMINOLOGY_FATAL_CODES, SYSTEM_IDENTITIES } from "../src/index.js";
 
 import {
   anchors,
@@ -244,7 +244,7 @@ describe("the pages link where the standard says", () => {
 describe("the code reference", () => {
   const defined = new Set<string>([
     ...Object.values(DIAGNOSTIC_CODES),
-    ...Object.values(FATAL_CODES),
+    ...Object.values(TERMINOLOGY_FATAL_CODES),
   ]);
   const text = page("diagnostic-codes.md");
 
@@ -267,7 +267,7 @@ describe("the code reference", () => {
   it("heads each fatal code under Fatal codes, once", () => {
     const codes = headed("Fatal codes");
     expect(codes).toEqual([...new Set(codes)]);
-    expect(new Set(codes)).toEqual(new Set(Object.values(FATAL_CODES)));
+    expect(new Set(codes)).toEqual(new Set(Object.values(TERMINOLOGY_FATAL_CODES)));
   });
 
   it("no hand-written page names a code the source does not define", () => {
