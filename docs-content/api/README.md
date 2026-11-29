@@ -4168,7 +4168,7 @@ TERMINOLOGY_FATAL_CODES.TERM_CONCEPTMAP_MALFORMED; // => "TERM_CONCEPTMAP_MALFOR
 
 ### VERSION
 
-> `const` **VERSION**: `string` = `"0.1.9"`
+> `const` **VERSION**: `string` = `"0.2.0"`
 
 Library version string, kept in lockstep with `package.json#version`.
 
