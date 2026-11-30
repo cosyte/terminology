@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { loadUcumEssence, parseUcum, reduce, ucumEqual } from "../../src/index.js";
+import {
+  loadUcumEssence,
+  parseUcum,
+  reduce,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+  ucumEqual,
+} from "../../src/index.js";
 import { UCUM_ESSENCE_XML } from "../../src/generated/ucum-essence-data.js";
 import { parseEssence } from "../../src/ucum/essence.js";
 
@@ -146,15 +153,30 @@ describe("the loaded UCUM table is immutable at run time, not only to the type c
     if (!metre) return;
 
     // `ReadonlyMap` has no mutators to call, so reaching them is a cast, which is exactly the
-    // position a JavaScript consumer is in, with no cast required at all.
+    // position a JavaScript consumer is in, with no cast required at all. The refusal is the
+    // engine's own coded error, so a caller branches on its code like any other.
     const atoms = essence.atomByCode as Map<string, unknown>;
     const prefixes = essence.prefixByCode as Map<string, unknown>;
-    expect(() => atoms.set("m", { ...metre })).toThrow(TypeError);
-    expect(() => atoms.delete("m")).toThrow(TypeError);
-    expect(() => {
-      atoms.clear();
-    }).toThrow(TypeError);
-    expect(() => prefixes.set("k", { code: "k", factor: 1 })).toThrow(TypeError);
+    const refusal = (write: () => unknown): unknown => {
+      try {
+        write();
+      } catch (err) {
+        return err;
+      }
+      return undefined;
+    };
+    for (const err of [
+      refusal(() => atoms.set("m", { ...metre })),
+      refusal(() => atoms.delete("m")),
+      refusal(() => {
+        atoms.clear();
+      }),
+      refusal(() => prefixes.set("k", { code: "k", factor: 1 })),
+    ]) {
+      expect(err).toBeInstanceOf(TerminologyError);
+      expect((err as TerminologyError).code).toBe(TERMINOLOGY_FATAL_CODES.TERM_MODEL_IMMUTABLE);
+      expect((err as TerminologyError).message).toBe("the UCUM unit table is immutable");
+    }
 
     expect(essence.atomByCode.get("m")).toBe(metre);
     expect(essence.atomByCode.size).toBeGreaterThan(300);

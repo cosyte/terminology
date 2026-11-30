@@ -12,6 +12,8 @@
  * @packageDocumentation
  */
 
+import { TERMINOLOGY_FATAL_CODES, TerminologyError } from "./diagnostics.js";
+
 /**
  * The view {@link frozenMap} returns: a {@link ReadonlyMap} that additionally carries the three
  * mutators, so calling one is a named refusal rather than a `TypeError: … is not a function`.
@@ -56,7 +58,7 @@ interface FrozenMapView<K, V> extends ReadonlyMap<K, V> {
  * @param source - The built map. The caller must not retain a reference to it after wrapping.
  * @param what - What a refusal names, e.g. `"a loaded RxNorm graph's concepts"`. **A string literal
  *   at the call site**, never a caller- or document-supplied value: it is interpolated into a
- *   `TypeError` message, and this engine owns every string a message is built from.
+ *   `TerminologyError` message, and this engine owns every string a message is built from.
  * @returns A frozen {@link ReadonlyMap} view of `source`.
  * @example
  * ```ts
@@ -69,7 +71,10 @@ interface FrozenMapView<K, V> extends ReadonlyMap<K, V> {
  */
 export function frozenMap<K, V>(source: Map<K, V>, what: string): ReadonlyMap<K, V> {
   const refuse = (): never => {
-    throw new TypeError(`Cannot mutate ${what} (it is immutable)`);
+    throw new TerminologyError(
+      TERMINOLOGY_FATAL_CODES.TERM_MODEL_IMMUTABLE,
+      `Cannot mutate ${what} (it is immutable)`,
+    );
   };
   const view: FrozenMapView<K, V> = {
     get size(): number {

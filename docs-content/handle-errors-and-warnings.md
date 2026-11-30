@@ -19,9 +19,10 @@ Every code is listed in the [code reference](./diagnostic-codes.md).
 
 ## Catch a fatal
 
-A `TerminologyError` comes only from the calls that load a source (the `load...` functions and the
-`parse...` readers behind them) and from `invertGem`, and only for a source that cannot be used at
-all. Catch it and branch on `err.code`, never on the message:
+A `TerminologyError` comes from the calls that load a source (the `load...` functions and the
+`parse...` readers behind them), for a source that cannot be used at all, and from three other
+places: `invertGem`, a write to a loaded model, and `reduce` on a unit node you assembled yourself.
+Catch it and branch on `err.code`, never on the message:
 
 ```ts runnable
 import { TERMINOLOGY_FATAL_CODES, loadValueSet, TerminologyError } from "@cosyte/terminology";
@@ -48,8 +49,12 @@ tryLoad({ resourceType: "CodeSystem" }); // => "refused: ValueSet : resource is 
 The fatal codes are [`TERM_CONCEPTMAP_MALFORMED`](./diagnostic-codes.md#term_conceptmap_malformed),
 [`TERM_CODESYSTEM_MALFORMED`](./diagnostic-codes.md#term_codesystem_malformed),
 [`TERM_VALUESET_MALFORMED`](./diagnostic-codes.md#term_valueset_malformed),
-[`TERM_CROSSWALK_MALFORMED`](./diagnostic-codes.md#term_crosswalk_malformed) and
-[`TERM_MAP_NOT_INVERTIBLE`](./diagnostic-codes.md#term_map_not_invertible).
+[`TERM_CROSSWALK_MALFORMED`](./diagnostic-codes.md#term_crosswalk_malformed),
+[`TERM_MAP_NOT_INVERTIBLE`](./diagnostic-codes.md#term_map_not_invertible),
+[`TERM_MODEL_IMMUTABLE`](./diagnostic-codes.md#term_model_immutable),
+[`TERM_UCUM_DEFINITION_CYCLIC`](./diagnostic-codes.md#term_ucum_definition_cyclic),
+[`TERM_UCUM_NO_LINEAR_DEFINITION`](./diagnostic-codes.md#term_ucum_no_linear_definition) and
+[`TERM_UCUM_DEFINITION_UNPARSEABLE`](./diagnostic-codes.md#term_ucum_definition_unparseable).
 
 ## Read the load warnings
 

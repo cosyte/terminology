@@ -71,6 +71,10 @@ describe("diagnostic + fatal code registries", () => {
         "TERM_CONCEPTMAP_MALFORMED",
         "TERM_CROSSWALK_MALFORMED",
         "TERM_MAP_NOT_INVERTIBLE",
+        "TERM_MODEL_IMMUTABLE",
+        "TERM_UCUM_DEFINITION_CYCLIC",
+        "TERM_UCUM_DEFINITION_UNPARSEABLE",
+        "TERM_UCUM_NO_LINEAR_DEFINITION",
         "TERM_VALUESET_MALFORMED",
       ]
     `);

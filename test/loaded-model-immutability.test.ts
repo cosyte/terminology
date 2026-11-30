@@ -14,8 +14,10 @@
  * 1. **The guarantee is that the model does not change, not that a write throws.** `Object.freeze`
  *    refuses a property write by throwing in strict mode and by doing *nothing* in sloppy mode, and
  *    this package ships a CJS build a sloppy-mode caller can `require`. So every attack below
- *    asserts the **reading** afterwards; a thrown `TypeError` is asserted as how a strict-mode
- *    caller observes the refusal, never as the guarantee itself.
+ *    asserts the **reading** afterwards; a thrown error is asserted as how a strict-mode caller
+ *    observes the refusal, never as the guarantee itself. A mutator called by name throws the
+ *    engine's own `TerminologyError` with `TERM_MODEL_IMMUTABLE`; the prototype route and a
+ *    refused property write throw the runtime's `TypeError`, which no library can replace.
  * 2. **A route list goes stale; a reachability sweep does not.** `mutableObjectsIn` walks every
  *    object, array and map reachable from a loaded model and reports the ones that are still
  *    writable, so a field added later is covered without anyone remembering to add a case here. It
@@ -40,6 +42,8 @@ import {
   loadValueSet,
   lookup,
   resolveNdc,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
 } from "../src/index.js";
 import { consoRow, relRow, satNdcRow } from "./rxnorm/fixtures.js";
 
@@ -260,6 +264,13 @@ function attempt(f: () => unknown): Error | undefined {
   }
 }
 
+/** A mutator called by name refuses with the engine's own coded error and the whole message. */
+function expectImmutable(err: Error | undefined, message: string): void {
+  expect(err).toBeInstanceOf(TerminologyError);
+  expect((err as TerminologyError).code).toBe(TERMINOLOGY_FATAL_CODES.TERM_MODEL_IMMUTABLE);
+  expect(err?.message).toBe(message);
+}
+
 /** What a caller who ignores the `ReadonlyMap` type sees: the model's index, typed as writable. */
 function asWritableMap(v: unknown): Map<string, unknown> {
   return v as Map<string, unknown>;
@@ -274,8 +285,7 @@ describe("GemMap: a mapping cannot be deleted, and a target cannot be added", ()
       attempt(() => view.delete("0010")),
       attempt(() => view.clear()),
     ]) {
-      expect(err).toBeInstanceOf(TypeError);
-      expect(err?.message).toBe("Cannot mutate a loaded GEM map's entries (it is immutable)");
+      expectImmutable(err, "Cannot mutate a loaded GEM map's entries (it is immutable)");
     }
     const r = applyGem(g, "0010");
     expect(r.mapped).toBe(true);
@@ -337,8 +347,7 @@ describe("ComplexMap: a source's rules cannot be replaced", () => {
     const named = attempt(() =>
       (m.entries as unknown as Map<string, unknown>).set("195967001", forged),
     );
-    expect(named).toBeInstanceOf(TypeError);
-    expect(named?.message).toBe("Cannot mutate a loaded complex map's entries (it is immutable)");
+    expectImmutable(named, "Cannot mutate a loaded complex map's entries (it is immutable)");
 
     const viaProto = attempt(() => Map.prototype.set.call(m.entries, "195967001", forged));
     expect(viaProto).toBeInstanceOf(TypeError);
@@ -366,8 +375,7 @@ describe("RxNormGraph: a medication's edges cannot be emptied, a concept cannot 
     expect(before.found && before.targets.map((t) => t.rxcui)).toEqual(["1"]);
 
     const named = attempt(() => (g.edges as unknown as Map<string, never>).clear());
-    expect(named).toBeInstanceOf(TypeError);
-    expect(named?.message).toBe("Cannot mutate a loaded RxNorm graph's edges (it is immutable)");
+    expectImmutable(named, "Cannot mutate a loaded RxNorm graph's edges (it is immutable)");
     expect(attempt(() => Map.prototype.clear.call(g.edges))).toBeInstanceOf(TypeError);
 
     expect(ingredientsOf(g, "2")).toEqual(before);
@@ -377,9 +385,10 @@ describe("RxNormGraph: a medication's edges cannot be emptied, a concept cannot 
   it("refuses a forged concept by either route, so navigation cannot answer with one", () => {
     const g = graph();
     const forged = { rxcui: "42", tty: "IN", name: "FORGED", suppressed: false };
-    expect(
+    expectImmutable(
       attempt(() => (g.concepts as unknown as Map<string, unknown>).set("42", forged)),
-    ).toBeInstanceOf(TypeError);
+      "Cannot mutate a loaded RxNorm graph's concepts (it is immutable)",
+    );
     expect(attempt(() => Map.prototype.set.call(g.concepts, "42", forged))).toBeInstanceOf(
       TypeError,
     );
@@ -405,9 +414,10 @@ describe("RxNormGraph: a medication's edges cannot be emptied, a concept cannot 
     const g = graph();
     expect(resolveNdc(g, "00000000001").resolved).toBe(true);
     const forged = { rxcui: "42", status: "active" as const };
-    expect(
+    expectImmutable(
       attempt(() => (g.ndcs as unknown as Map<string, unknown>).set("00000000002", forged)),
-    ).toBeInstanceOf(TypeError);
+      "Cannot mutate a loaded RxNorm graph's NDC index (it is immutable)",
+    );
     expect(attempt(() => Map.prototype.set.call(g.ndcs, "00000000002", forged))).toBeInstanceOf(
       TypeError,
     );
@@ -424,10 +434,7 @@ describe("CodeSystem: a fabricated concept cannot be injected past never-fabrica
     const named = attempt(() =>
       (cs.concepts as unknown as Map<string, unknown>).set("EVIL", forged),
     );
-    expect(named).toBeInstanceOf(TypeError);
-    expect(named?.message).toBe(
-      "Cannot mutate a loaded CodeSystem's concepts map (it is immutable)",
-    );
+    expectImmutable(named, "Cannot mutate a loaded CodeSystem's concepts map (it is immutable)");
     expect(attempt(() => Map.prototype.set.call(cs.concepts, "EVIL", forged))).toBeInstanceOf(
       TypeError,
     );
