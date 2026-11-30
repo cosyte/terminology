@@ -102,9 +102,9 @@ const inProgress = new WeakSet<UcumAtom>();
 function reduceAtomLinear(atom: UcumAtom): LinearReduction {
   // Every base atom in the bundled table carries its `dim`, but this function is reachable with an
   // atom a caller assembled, so `?? atom.code` is a real arm rather than a type-narrowing fallback
-  // and is covered as one. It used to sit under a `/* v8 ignore next */` asserting the table's
-  // property as if it were the exported surface's: the same over-scoped claim that hid a leak one
-  // function over. Answering a forged base atom on its own code changes nothing for the table's
+  // and is covered as one. It used to sit under a coverage ignore hint for the next line, asserting
+  // the table's property as if it were the exported surface's: the same over-scoped claim that hid a
+  // leak one function over. Answering a forged base atom on its own code changes nothing for the table's
   // atoms: it is keyed by identity like every other memo entry.
   if (atom.base) return { kind: "linear", factor: 1, dims: { [atom.dim ?? atom.code]: 1 } };
   // Arbitrary units are not commensurable with anything else: give each its own dimension axis.
