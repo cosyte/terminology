@@ -3772,6 +3772,40 @@ the SNOMED→ICD-10-CM map are authoritative in **one direction only**; a forwar
 inverse of the backward map. Thrown by [invertGem](#invertgem) so the
 never-invert refusal is a first-class, discoverable contract rather than a silent absence.
 
+##### ~~TERM\_MODEL\_IMMUTABLE~~
+
+> `readonly` **TERM\_MODEL\_IMMUTABLE**: `"TERM_MODEL_IMMUTABLE"` = `"TERM_MODEL_IMMUTABLE"`
+
+A write was attempted on a loaded model: `set`, `delete` or `clear` called on one of its lookup
+maps (a CodeSystem's `concepts`, a GEM or complex map's `entries`, an RxNorm graph's
+`concepts`, `edges` or `ndcs`, or the UCUM table's `atomByCode` or `prefixByCode`). The model
+is unchanged. A refused write to a frozen object or array is the runtime's own `TypeError` in
+strict mode and a silent no-op in sloppy mode, not this code: the guarantee is that the model
+does not change, not that a write throws.
+
+##### ~~TERM\_UCUM\_DEFINITION\_CYCLIC~~
+
+> `readonly` **TERM\_UCUM\_DEFINITION\_CYCLIC**: `"TERM_UCUM_DEFINITION_CYCLIC"` = `"TERM_UCUM_DEFINITION_CYCLIC"`
+
+`reduce` reached an atom whose definition leads back to the same atom while it is still
+being reduced. No expression `parseUcum` accepts reaches it, and the bundled table has no
+such cycle; a caller-assembled atom whose `value` accessor re-enters `reduce` does.
+
+##### ~~TERM\_UCUM\_DEFINITION\_UNPARSEABLE~~
+
+> `readonly` **TERM\_UCUM\_DEFINITION\_UNPARSEABLE**: `"TERM_UCUM_DEFINITION_UNPARSEABLE"` = `"TERM_UCUM_DEFINITION_UNPARSEABLE"`
+
+`reduce` reached an atom whose definition does not parse as a UCUM expression. No
+expression `parseUcum` accepts reaches it; a caller-assembled atom can.
+
+##### ~~TERM\_UCUM\_NO\_LINEAR\_DEFINITION~~
+
+> `readonly` **TERM\_UCUM\_NO\_LINEAR\_DEFINITION**: `"TERM_UCUM_NO_LINEAR_DEFINITION"` = `"TERM_UCUM_NO_LINEAR_DEFINITION"`
+
+`reduce` reached an atom that is neither a base nor an arbitrary unit and carries no
+linear definition: a caller-assembled atom with no `value`, or one defined in terms of a special
+unit such as `Cel`. No expression `parseUcum` accepts reaches it.
+
 ##### ~~TERM\_VALUESET\_MALFORMED~~
 
 > `readonly` **TERM\_VALUESET\_MALFORMED**: `"TERM_VALUESET_MALFORMED"` = `"TERM_VALUESET_MALFORMED"`
@@ -4109,7 +4143,9 @@ TERM_TYPES.SCDF; // => "Semantic Clinical Drug Form"
 > `const` **TERMINOLOGY\_FATAL\_CODES**: `object`
 
 Stable **fatal codes**: thrown (as a [TerminologyError](#terminologyerror)) when input cannot be loaded into
-a usable model at all. Always thrown, never swallowed. `key === value`, part of the contract.
+a usable model at all, when a refused operation is asked for (inverting a map, writing to a
+loaded model), or when a UCUM node cannot be reduced. Always thrown, never swallowed.
+`key === value`, part of the contract.
 
 #### Type Declaration
 
@@ -4145,6 +4181,40 @@ An **inversion** of a directional crosswalk was requested: a forbidden operation
 the SNOMED→ICD-10-CM map are authoritative in **one direction only**; a forward map is not the
 inverse of the backward map. Thrown by [invertGem](#invertgem) so the
 never-invert refusal is a first-class, discoverable contract rather than a silent absence.
+
+##### TERM\_MODEL\_IMMUTABLE
+
+> `readonly` **TERM\_MODEL\_IMMUTABLE**: `"TERM_MODEL_IMMUTABLE"` = `"TERM_MODEL_IMMUTABLE"`
+
+A write was attempted on a loaded model: `set`, `delete` or `clear` called on one of its lookup
+maps (a CodeSystem's `concepts`, a GEM or complex map's `entries`, an RxNorm graph's
+`concepts`, `edges` or `ndcs`, or the UCUM table's `atomByCode` or `prefixByCode`). The model
+is unchanged. A refused write to a frozen object or array is the runtime's own `TypeError` in
+strict mode and a silent no-op in sloppy mode, not this code: the guarantee is that the model
+does not change, not that a write throws.
+
+##### TERM\_UCUM\_DEFINITION\_CYCLIC
+
+> `readonly` **TERM\_UCUM\_DEFINITION\_CYCLIC**: `"TERM_UCUM_DEFINITION_CYCLIC"` = `"TERM_UCUM_DEFINITION_CYCLIC"`
+
+`reduce` reached an atom whose definition leads back to the same atom while it is still
+being reduced. No expression `parseUcum` accepts reaches it, and the bundled table has no
+such cycle; a caller-assembled atom whose `value` accessor re-enters `reduce` does.
+
+##### TERM\_UCUM\_DEFINITION\_UNPARSEABLE
+
+> `readonly` **TERM\_UCUM\_DEFINITION\_UNPARSEABLE**: `"TERM_UCUM_DEFINITION_UNPARSEABLE"` = `"TERM_UCUM_DEFINITION_UNPARSEABLE"`
+
+`reduce` reached an atom whose definition does not parse as a UCUM expression. No
+expression `parseUcum` accepts reaches it; a caller-assembled atom can.
+
+##### TERM\_UCUM\_NO\_LINEAR\_DEFINITION
+
+> `readonly` **TERM\_UCUM\_NO\_LINEAR\_DEFINITION**: `"TERM_UCUM_NO_LINEAR_DEFINITION"` = `"TERM_UCUM_NO_LINEAR_DEFINITION"`
+
+`reduce` reached an atom that is neither a base nor an arbitrary unit and carries no
+linear definition: a caller-assembled atom with no `value`, or one defined in terms of a special
+unit such as `Cel`. No expression `parseUcum` accepts reaches it.
 
 ##### TERM\_VALUESET\_MALFORMED
 
@@ -5374,7 +5444,9 @@ One table is shared by every caller and by the engine itself, so it is handed ou
 atom's definition cannot be rewritten in place, and neither can the `atoms` array the parser
 scans. It used to be, and doing so before that atom's first reduction poisoned the
 reduction memo for the life of the process: a fabricated unit equivalence that survived putting
-the table back. A write is refused, which in strict mode means a `TypeError`.
+the table back. A write is refused: a write to an atom, a prefix or an array is the runtime's
+`TypeError` in strict mode, and `set`, `delete` or `clear` on `atomByCode` or `prefixByCode`
+throws a `TerminologyError` with `TERM_MODEL_IMMUTABLE`.
 
 #### Returns
 
@@ -5907,14 +5979,16 @@ The reduced form.
 
 #### Throws
 
-If reducing `node` reaches an atom with no linear definition, or one whose
-  definition does not parse. **No expression [parseUcum](#parseucum) accepts reaches either**; a node
-  you assemble yourself can, including by defining an atom in terms of a special unit such as
-  `Cel`, which lands on the table's own `Cel`. A third guard catches a definition that leads back
-  to itself. Naming a table atom does not reach it (a definition is resolved against the loaded
-  table, so your atom can name one but never be one), and neither does the table itself, which is
-  frozen; what reaches it is a `value` accessor that re-enters `reduce` for the same atom while
-  that atom is still being reduced. The message names the fault, never the atom.
+If reducing `node` reaches an atom with no linear definition
+  (`TERM_UCUM_NO_LINEAR_DEFINITION`), or one whose definition does not parse
+  (`TERM_UCUM_DEFINITION_UNPARSEABLE`). **No expression [parseUcum](#parseucum) accepts reaches
+  either**; a node you assemble yourself can, including by defining an atom in terms of a special
+  unit such as `Cel`, which lands on the table's own `Cel`. A third guard
+  (`TERM_UCUM_DEFINITION_CYCLIC`) catches a definition that leads back to itself. Naming a table
+  atom does not reach it (a definition is resolved against the loaded table, so your atom can name
+  one but never be one), and neither does the table itself, which is frozen; what reaches it is a
+  `value` accessor that re-enters `reduce` for the same atom while that atom is still being
+  reduced. The message names the fault, never the atom.
 
 #### Example
 

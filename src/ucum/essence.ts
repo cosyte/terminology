@@ -12,6 +12,7 @@
  * @packageDocumentation
  */
 
+import { TERMINOLOGY_FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { UCUM_ESSENCE_XML } from "../generated/ucum-essence-data.js";
 import { type UcumAtom, type UcumEssence, type UcumPrefix } from "./types.js";
 
@@ -127,7 +128,10 @@ export function parseEssence(xml: string): UcumEssence {
 
 /** Refuse a write to the shared unit table. Named so the throw site reads as the table's own rule. */
 function refuseTableWrite(): never {
-  throw new TypeError("the UCUM unit table is immutable");
+  throw new TerminologyError(
+    TERMINOLOGY_FATAL_CODES.TERM_MODEL_IMMUTABLE,
+    "the UCUM unit table is immutable",
+  );
 }
 
 /**
@@ -171,7 +175,8 @@ function sealLookup<V>(map: Map<string, V>): ReadonlyMap<string, V> {
  * Note that `Object.freeze` refuses a write by **throwing in strict mode and silently ignoring it in
  * sloppy mode**. The invariant this function provides is therefore *the table does not change*,
  * which holds in both; the `TypeError` a strict-mode caller sees is how that is observed, not what
- * is promised.
+ * is promised. The lookup maps' `set` / `delete` / `clear` throw in both modes, because they throw
+ * explicitly, a `TerminologyError` with `TERM_MODEL_IMMUTABLE`.
  */
 function freezeEssence(essence: UcumEssence): UcumEssence {
   for (const atom of essence.atoms) {
@@ -195,7 +200,9 @@ let cached: UcumEssence | undefined;
  * atom's definition cannot be rewritten in place, and neither can the `atoms` array the parser
  * scans. It used to be, and doing so before that atom's first reduction poisoned the
  * reduction memo for the life of the process: a fabricated unit equivalence that survived putting
- * the table back. A write is refused, which in strict mode means a `TypeError`.
+ * the table back. A write is refused: a write to an atom, a prefix or an array is the runtime's
+ * `TypeError` in strict mode, and `set`, `delete` or `clear` on `atomByCode` or `prefixByCode`
+ * throws a `TerminologyError` with `TERM_MODEL_IMMUTABLE`.
  *
  * @returns The shared, frozen in-memory {@link UcumEssence} model.
  * @example

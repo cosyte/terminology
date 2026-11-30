@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { loadCodeSystem } from "../../src/index.js";
+import { loadCodeSystem, TERMINOLOGY_FATAL_CODES, TerminologyError } from "../../src/index.js";
 
 describe("loadCodeSystem: dispatch + metadata", () => {
   it("carries url/version/name for an RRF source", () => {
@@ -46,9 +46,24 @@ describe("loadCodeSystem: dispatch + metadata", () => {
       resource: { resourceType: "CodeSystem", concept: [{ code: "A", display: "Alpha" }] },
     });
     const mutable = cs.concepts as Map<string, { code: string; properties: readonly never[] }>;
-    expect(() => mutable.set("EVIL", { code: "EVIL", properties: [] })).toThrowError(TypeError);
-    expect(() => mutable.delete("A")).toThrowError(TypeError);
-    expect(() => mutable.clear()).toThrowError(TypeError);
+    const refusal = (write: () => unknown): unknown => {
+      try {
+        write();
+      } catch (err) {
+        return err;
+      }
+      return undefined;
+    };
+    for (const err of [
+      refusal(() => mutable.set("EVIL", { code: "EVIL", properties: [] })),
+      refusal(() => mutable.delete("A")),
+      refusal(() => {
+        mutable.clear();
+      }),
+    ]) {
+      expect(err).toBeInstanceOf(TerminologyError);
+      expect((err as TerminologyError).code).toBe(TERMINOLOGY_FATAL_CODES.TERM_MODEL_IMMUTABLE);
+    }
     expect(cs.count).toBe(cs.concepts.size);
   });
 

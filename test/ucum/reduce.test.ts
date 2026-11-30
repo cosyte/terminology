@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { reduce, type UnitNode } from "../../src/index.js";
+import {
+  reduce,
+  TERMINOLOGY_FATAL_CODES,
+  TerminologyError,
+  type UnitNode,
+} from "../../src/index.js";
 
 /**
  * Build a `UnitNode` carrying a **forged** atom: one that did not come from the vendored UCUM
@@ -55,8 +60,8 @@ function valuelessAtomNode(code: string): UnitNode {
 }
 
 /**
- * `reduce` is the one exported UCUM entry point that throws a plain `Error` rather than returning a
- * typed outcome, and its message is therefore a diagnostic surface: it reaches `err.stack`, and from
+ * `reduce` is the one exported UCUM entry point that throws (a `TerminologyError` with a
+ * `TERM_UCUM_*` fatal code) rather than returning a typed outcome, and its message is therefore a diagnostic surface: it reaches `err.stack`, and from
  * there a consumer's error reporter, without the consumer choosing to put it there.
  *
  * A published build interpolated the atom's `code` into both of the two messages `reduce` could
@@ -86,8 +91,9 @@ describe("reduce: the thrown message is value-free", () => {
       thrown = err;
     }
 
-    expect(thrown).toBeInstanceOf(Error);
-    const e = thrown as Error;
+    expect(thrown).toBeInstanceOf(TerminologyError);
+    const e = thrown as TerminologyError;
+    expect(e.code).toBe(TERMINOLOGY_FATAL_CODES.TERM_UCUM_DEFINITION_UNPARSEABLE);
     // The whole point: a 100,000-byte atom code must not produce a 100,000-byte message. Before the
     // fix this message was `marker.length + 42` bytes and the stack carried the marker verbatim.
     expect(e.message).toBe("unparseable UCUM essence definition in the unit table");
@@ -111,8 +117,9 @@ describe("reduce: the thrown message is value-free", () => {
       thrown = err;
     }
 
-    expect(thrown).toBeInstanceOf(Error);
-    const e = thrown as Error;
+    expect(thrown).toBeInstanceOf(TerminologyError);
+    const e = thrown as TerminologyError;
+    expect(e.code).toBe(TERMINOLOGY_FATAL_CODES.TERM_UCUM_NO_LINEAR_DEFINITION);
     expect(e.message).toBe("UCUM atom has no linear definition");
     expect(e.message.length).toBeLessThan(100);
     expect(e.message).not.toContain("Q");
@@ -163,8 +170,9 @@ describe("reduce: the thrown message is value-free", () => {
 
     // The outer call still answers on the definition the accessor returned; the re-entrant one threw.
     expect(reduce(node)).toEqual({ kind: "linear", factor: 1, dims: { m: 1 } });
-    expect(inner).toBeInstanceOf(Error);
-    const e = inner as Error;
+    expect(inner).toBeInstanceOf(TerminologyError);
+    const e = inner as TerminologyError;
+    expect(e.code).toBe(TERMINOLOGY_FATAL_CODES.TERM_UCUM_DEFINITION_CYCLIC);
     expect(e.message).toBe("cyclic UCUM atom definition in the unit table");
     expect(e.message.length).toBeLessThan(100);
     expect(e.message).not.toContain("Q");

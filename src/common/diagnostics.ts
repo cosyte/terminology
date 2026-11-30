@@ -257,7 +257,9 @@ export type DiagnosticCode = (typeof DIAGNOSTIC_CODES)[keyof typeof DIAGNOSTIC_C
 
 /**
  * Stable **fatal codes**: thrown (as a {@link TerminologyError}) when input cannot be loaded into
- * a usable model at all. Always thrown, never swallowed. `key === value`, part of the contract.
+ * a usable model at all, when a refused operation is asked for (inverting a map, writing to a
+ * loaded model), or when a UCUM node cannot be reduced. Always thrown, never swallowed.
+ * `key === value`, part of the contract.
  *
  * @example
  * ```ts
@@ -300,6 +302,32 @@ export const TERMINOLOGY_FATAL_CODES = {
    * never-invert refusal is a first-class, discoverable contract rather than a silent absence.
    */
   TERM_MAP_NOT_INVERTIBLE: "TERM_MAP_NOT_INVERTIBLE",
+  /**
+   * A write was attempted on a loaded model: `set`, `delete` or `clear` called on one of its lookup
+   * maps (a CodeSystem's `concepts`, a GEM or complex map's `entries`, an RxNorm graph's
+   * `concepts`, `edges` or `ndcs`, or the UCUM table's `atomByCode` or `prefixByCode`). The model
+   * is unchanged. A refused write to a frozen object or array is the runtime's own `TypeError` in
+   * strict mode and a silent no-op in sloppy mode, not this code: the guarantee is that the model
+   * does not change, not that a write throws.
+   */
+  TERM_MODEL_IMMUTABLE: "TERM_MODEL_IMMUTABLE",
+  /**
+   * `reduce` reached an atom whose definition leads back to the same atom while it is still
+   * being reduced. No expression `parseUcum` accepts reaches it, and the bundled table has no
+   * such cycle; a caller-assembled atom whose `value` accessor re-enters `reduce` does.
+   */
+  TERM_UCUM_DEFINITION_CYCLIC: "TERM_UCUM_DEFINITION_CYCLIC",
+  /**
+   * `reduce` reached an atom that is neither a base nor an arbitrary unit and carries no
+   * linear definition: a caller-assembled atom with no `value`, or one defined in terms of a special
+   * unit such as `Cel`. No expression `parseUcum` accepts reaches it.
+   */
+  TERM_UCUM_NO_LINEAR_DEFINITION: "TERM_UCUM_NO_LINEAR_DEFINITION",
+  /**
+   * `reduce` reached an atom whose definition does not parse as a UCUM expression. No
+   * expression `parseUcum` accepts reaches it; a caller-assembled atom can.
+   */
+  TERM_UCUM_DEFINITION_UNPARSEABLE: "TERM_UCUM_DEFINITION_UNPARSEABLE",
 } as const;
 
 /**

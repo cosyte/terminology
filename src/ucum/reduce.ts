@@ -13,6 +13,7 @@
  * @packageDocumentation
  */
 
+import { TERMINOLOGY_FATAL_CODES, TerminologyError } from "../common/diagnostics.js";
 import { parseUcum } from "./parse.js";
 import {
   type ComponentNode,
@@ -101,9 +102,9 @@ const inProgress = new WeakSet<UcumAtom>();
 function reduceAtomLinear(atom: UcumAtom): LinearReduction {
   // Every base atom in the bundled table carries its `dim`, but this function is reachable with an
   // atom a caller assembled, so `?? atom.code` is a real arm rather than a type-narrowing fallback
-  // and is covered as one. It used to sit under a `/* v8 ignore next */` asserting the table's
-  // property as if it were the exported surface's: the same over-scoped claim that hid a leak one
-  // function over. Answering a forged base atom on its own code changes nothing for the table's
+  // and is covered as one. It used to sit under a coverage ignore hint for the next line, asserting
+  // the table's property as if it were the exported surface's: the same over-scoped claim that hid a
+  // leak one function over. Answering a forged base atom on its own code changes nothing for the table's
   // atoms: it is keyed by identity like every other memo entry.
   if (atom.base) return { kind: "linear", factor: 1, dims: { [atom.dim ?? atom.code]: 1 } };
   // Arbitrary units are not commensurable with anything else: give each its own dimension axis.
@@ -151,7 +152,10 @@ function reduceAtomLinear(atom: UcumAtom): LinearReduction {
   // load-bearing part: `toThrowError(string)` is a substring match, and a draft that used only that
   // stayed green with the atom interpolated back in.
   if (inProgress.has(atom)) {
-    throw new Error("cyclic UCUM atom definition in the unit table");
+    throw new TerminologyError(
+      TERMINOLOGY_FATAL_CODES.TERM_UCUM_DEFINITION_CYCLIC,
+      "cyclic UCUM atom definition in the unit table",
+    );
   }
   if (!atom.value) {
     // This atom carries no linear definition and is neither a base nor an arbitrary unit, so there
@@ -159,14 +163,20 @@ function reduceAtomLinear(atom: UcumAtom): LinearReduction {
     // equal `1`. The message says "no linear definition" rather than blaming the table, because both
     // its reachable cases are real: an atom that was never in the table, and a shipped **special**
     // atom, which is in the table and legitimately has no linear form.
-    throw new Error("UCUM atom has no linear definition");
+    throw new TerminologyError(
+      TERMINOLOGY_FATAL_CODES.TERM_UCUM_NO_LINEAR_DEFINITION,
+      "UCUM atom has no linear definition",
+    );
   }
 
   inProgress.add(atom);
   try {
     const parsed = parseUcum(atom.value.unit);
     if (!parsed.ok) {
-      throw new Error("unparseable UCUM essence definition in the unit table");
+      throw new TerminologyError(
+        TERMINOLOGY_FATAL_CODES.TERM_UCUM_DEFINITION_UNPARSEABLE,
+        "unparseable UCUM essence definition in the unit table",
+      );
     }
     const reduced = linearReduceTerm(parsed.node);
     const result = multiply({ kind: "linear", factor: atom.value.factor, dims: {} }, reduced);
@@ -262,14 +272,16 @@ function serializeSpecial(node: UnitNode): string {
  *
  * @param node - The AST from {@link parseUcum}.
  * @returns The reduced form.
- * @throws {Error} If reducing `node` reaches an atom with no linear definition, or one whose
- *   definition does not parse. **No expression {@link parseUcum} accepts reaches either**; a node
- *   you assemble yourself can, including by defining an atom in terms of a special unit such as
- *   `Cel`, which lands on the table's own `Cel`. A third guard catches a definition that leads back
- *   to itself. Naming a table atom does not reach it (a definition is resolved against the loaded
- *   table, so your atom can name one but never be one), and neither does the table itself, which is
- *   frozen; what reaches it is a `value` accessor that re-enters `reduce` for the same atom while
- *   that atom is still being reduced. The message names the fault, never the atom.
+ * @throws {TerminologyError} If reducing `node` reaches an atom with no linear definition
+ *   (`TERM_UCUM_NO_LINEAR_DEFINITION`), or one whose definition does not parse
+ *   (`TERM_UCUM_DEFINITION_UNPARSEABLE`). **No expression {@link parseUcum} accepts reaches
+ *   either**; a node you assemble yourself can, including by defining an atom in terms of a special
+ *   unit such as `Cel`, which lands on the table's own `Cel`. A third guard
+ *   (`TERM_UCUM_DEFINITION_CYCLIC`) catches a definition that leads back to itself. Naming a table
+ *   atom does not reach it (a definition is resolved against the loaded table, so your atom can name
+ *   one but never be one), and neither does the table itself, which is frozen; what reaches it is a
+ *   `value` accessor that re-enters `reduce` for the same atom while that atom is still being
+ *   reduced. The message names the fault, never the atom.
  * @example
  * ```ts
  * import { parseUcum, reduce } from "@cosyte/terminology";

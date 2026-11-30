@@ -15,7 +15,8 @@ code, never on a message. Each code is the same string as its key in `DIAGNOSTIC
 
 - **Diagnostic codes** are returned, never thrown: on a typed result, on a concept's status, on an
   expansion's diagnostics, or on a loaded model's `warnings`.
-- **Fatal codes** are thrown, on a `TerminologyError`, when a source cannot be used at all.
+- **Fatal codes** are thrown, on a `TerminologyError`, when a source cannot be used at all, when a
+  refused operation is asked for, or when a unit node you assembled cannot be reduced.
 
 [Handle errors and warnings](./handle-errors-and-warnings.md) shows how to handle each kind.
 
@@ -198,6 +199,34 @@ code, never on a message. Each code is the same string as its key in `DIAGNOSTIC
 - **From:** `invertGem`, thrown, always.
 - **Means:** a GEM map was asked to run backwards. Load the file for the other direction instead; the
   message names it. See [how the crosswalk resolvers read a map](./crosswalks.md).
+
+### `TERM_MODEL_IMMUTABLE`
+
+- **From:** `set`, `delete` or `clear` called on a loaded model's lookup map, thrown: a
+  `CodeSystem`'s `concepts`, a GEM or complex map's `entries`, an RxNorm graph's `concepts`, `edges`
+  or `ndcs`, and the UCUM table's `atomByCode` and `prefixByCode`.
+- **Means:** a loaded model cannot be changed, and was not. A write to one of its frozen objects or
+  arrays is refused by the runtime instead: a `TypeError` in strict mode, and nothing at all in
+  sloppy mode.
+
+### `TERM_UCUM_DEFINITION_CYCLIC`
+
+- **From:** `reduce`, thrown.
+- **Means:** an atom's definition led back to the same atom while it was still being reduced. No
+  expression `parseUcum` accepts reaches it; a unit node you assembled, whose atom's `value` is an
+  accessor that calls `reduce` again, does.
+
+### `TERM_UCUM_NO_LINEAR_DEFINITION`
+
+- **From:** `reduce`, thrown.
+- **Means:** an atom in a unit node you assembled has no linear definition: it has no `value`, or it
+  is defined in terms of a special unit such as `Cel`. No expression `parseUcum` accepts reaches it.
+
+### `TERM_UCUM_DEFINITION_UNPARSEABLE`
+
+- **From:** `reduce`, thrown.
+- **Means:** an atom in a unit node you assembled has a definition that does not parse as a UCUM
+  expression. No expression `parseUcum` accepts reaches it.
 
 ## Reference
 
