@@ -5043,7 +5043,7 @@ Never: always throws.
 
 #### Throws
 
-`TERM_MAP_NOT_INVERTIBLE`, always.
+`TerminologyError` `TERM_MAP_NOT_INVERTIBLE`, always.
 
 #### Example
 
@@ -5231,7 +5231,7 @@ The immutable, deep-frozen [CodeSystem](#codesystem).
 
 #### Throws
 
-`TERM_CODESYSTEM_MALFORMED` when the source is structurally unusable.
+`TerminologyError` `TERM_CODESYSTEM_MALFORMED` when the source is structurally unusable.
 
 #### Example
 
@@ -5279,7 +5279,7 @@ The immutable [ComplexMap](#complexmap).
 
 #### Throws
 
-`TERM_CROSSWALK_MALFORMED` when the source is structurally unusable.
+`TerminologyError` `TERM_CROSSWALK_MALFORMED` when the source is structurally unusable.
 
 #### Example
 
@@ -5324,7 +5324,7 @@ The immutable, validated [ConceptMap](#conceptmap).
 
 #### Throws
 
-`TERM_CONCEPTMAP_MALFORMED` when the resource is not a usable ConceptMap.
+`TerminologyError` `TERM_CONCEPTMAP_MALFORMED` when the resource is not a usable ConceptMap.
 
 #### Example
 
@@ -5495,7 +5495,7 @@ The immutable, validated [ValueSet](#valueset-1).
 
 #### Throws
 
-`TERM_VALUESET_MALFORMED` when the resource is not a usable ValueSet.
+`TerminologyError` `TERM_VALUESET_MALFORMED` when the resource is not a usable ValueSet.
 
 #### Example
 
@@ -5714,7 +5714,7 @@ The parsed concepts (by code) and the load warnings.
 
 #### Throws
 
-`TERM_CODESYSTEM_MALFORMED` when the file has no header row, or a
+`TerminologyError` `TERM_CODESYSTEM_MALFORMED` when the file has no header row, or a
   configured `code`/`display`/`status`/property column is absent from the header. The message
   names the missing column's **role**, never the name you configured.
 
@@ -5775,7 +5775,7 @@ The parsed concepts (by code), the load warnings, and the resource metadata.
 
 #### Throws
 
-`TERM_CODESYSTEM_MALFORMED` when the resource is not a FHIR `CodeSystem`.
+`TerminologyError` `TERM_CODESYSTEM_MALFORMED` when the resource is not a FHIR `CodeSystem`.
 
 #### Example
 
@@ -5821,7 +5821,7 @@ The parsed concepts (by code) and the load warnings.
 
 #### Throws
 
-`TERM_CODESYSTEM_MALFORMED` when a `fields.properties` entry is not an
+`TerminologyError` `TERM_CODESYSTEM_MALFORMED` when a `fields.properties` entry is not an
   object (a hole, `undefined`, or `null`). The message is fixed and names no configured value.
 
 #### Example
@@ -5873,7 +5873,7 @@ The parsed concepts (by code) and the load warnings.
 
 #### Throws
 
-`TERM_CODESYSTEM_MALFORMED` when a `columns.properties` entry is not an
+`TerminologyError` `TERM_CODESYSTEM_MALFORMED` when a `columns.properties` entry is not an
   object (a hole, `undefined`, or `null`). The message is fixed and names no configured value.
 
 #### Example
@@ -5979,7 +5979,7 @@ The reduced form.
 
 #### Throws
 
-If reducing `node` reaches an atom with no linear definition
+`TerminologyError` If reducing `node` reaches an atom with no linear definition
   (`TERM_UCUM_NO_LINEAR_DEFINITION`), or one whose definition does not parse
   (`TERM_UCUM_DEFINITION_UNPARSEABLE`). **No expression [parseUcum](#parseucum) accepts reaches
   either**; a node you assemble yourself can, including by defining an atom in terms of a special
